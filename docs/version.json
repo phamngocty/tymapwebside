@@ -1,56 +1,61 @@
 {
   "app": {
-    "versionCode": 44,
-    "versionName": "1.0.44",
-    "apkUrl": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.44/app-debug.apk",
+    "versionCode": 47,
+    "versionName": "1.0.47",
+    "apkUrl": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.47/app-debug.apk",
     "apkName": "app-debug.apk",
-    "changelog": "sữa fw android và updat apk"
+    "changelog": "thêm tymap waze"
   },
   "firmware": {
-    "versionCode": 44,
-    "versionName": "1.0.44",
+    "versionCode": 47,
+    "versionName": "1.0.47",
     "display": "GC9A01",
     "chip": "ESP32-S3",
-    "binUrl": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.44/android_gc9a01.bin",
+    "binUrl": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.47/android_gc9a01.bin",
     "binName": "android_gc9a01.bin",
-    "secondaryBinUrl": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.44/ios.bin",
+    "secondaryBinUrl": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.47/ios.bin",
     "secondaryBinName": "ios.bin",
-    "oledBinUrl": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.44/ios.bin",
-    "changelog": "sữa fw android và updat apk"
+    "oledBinUrl": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.47/ios.bin",
+    "changelog": "thêm tymap waze"
   },
   "firmware_oled": {
-    "versionCode": 44,
-    "versionName": "1.0.44",
+    "versionCode": 47,
+    "versionName": "1.0.47",
     "display": "OLED",
     "chip": "ESP32-C3",
-    "binUrl": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.44/android.bin",
+    "binUrl": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.47/android.bin",
     "binName": "android.bin",
-    "changelog": "sữa fw android và updat apk"
+    "changelog": "thêm tymap waze"
   },
   "firmware_ios": {
-    "versionCode": 44,
-    "versionName": "1.0.44",
+    "versionCode": 47,
+    "versionName": "1.0.47",
     "display": "iOS Sygic BLE",
     "chip": "ESP32-C3",
-    "binUrl": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.44/ios.bin",
+    "binUrl": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.47/ios.bin",
     "binName": "ios.bin",
-    "changelog": "sữa fw android và updat apk"
+    "changelog": "thêm tymap waze"
   },
   "assets": [
     {
       "name": "android_gc9a01.bin",
       "label": "android_gc9a01.bin",
-      "url": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.44/android_gc9a01.bin"
+      "url": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.47/android_gc9a01.bin"
     },
     {
       "name": "factory.bin",
       "label": "factory.bin",
-      "url": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.44/factory.bin"
+      "url": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.47/factory.bin"
     },
     {
       "name": "index.html",
       "label": "index.html",
-      "url": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.44/index.html"
+      "url": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.47/index.html"
+    },
+    {
+      "name": "firmware.bin",
+      "label": "firmwarewaze.bin",
+      "url": "https://github.com/phamngocty/tymapwebside/releases/download/v1.0.47/firmware.bin"
     }
   ]
 }
