@@ -1,0 +1,11 @@
+﻿{
+    "build":  {
+                  "id":  "waze-v1605004",
+                  "buildName":  "TYMAP Waze #1605004",
+                  "otaBuildId":  1605004,
+                  "sha256":  "100616f372d3a1c0ffd1eb4a0b5ccb17b0cb3f6530c1c5dd4c7401af34c2d651",
+                  "size":  169361248,
+                  "downloadUrl":  "https://github.com/phamngocty/tymapwebside/releases/download/waze-v1605004/TYMAP_Waze_full.apk"
+              },
+    "changelog":  "TYMAP Waze build #1605004"
+}
