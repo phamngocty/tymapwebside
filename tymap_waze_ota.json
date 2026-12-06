@@ -1,11 +1,11 @@
 {
     "build":  {
-                  "id":  "waze-v1608811",
-                  "buildName":  "TYMAP Waze #1608811",
-                  "otaBuildId":  1608811,
-                  "sha256":  "32a2e517b15d44e45447b8174392f48255e168083de07f60e51d848e87967e6b",
-                  "size":  169361248,
-                  "downloadUrl":  "https://github.com/phamngocty/tymapwebside/releases/download/waze-v1608811/TYMAP_Waze_full.apk"
+                  "id":  "waze-v1608857",
+                  "buildName":  "TYMAP Waze #1608857",
+                  "otaBuildId":  1608857,
+                  "sha256":  "29dd988c7e42a248c1b7c02f902cb635be2fea8d0a276c0a071ae596bb528e2a",
+                  "size":  170508128,
+                  "downloadUrl":  "https://github.com/phamngocty/tymapwebside/releases/download/waze-v1608857/TYMAP_Waze_full.apk"
               },
-    "changelog":  "Cap nhat he thong OTA truc tiep qua GitHub Releases"
+    "changelog":  "Fix BLE shared GATT + S3 JPEG Map/MIX + GitHub Releases OTA"
 }
