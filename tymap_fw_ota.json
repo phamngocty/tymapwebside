@@ -1,0 +1,16 @@
+{
+    "c3":  {
+               "version":  "1.0.19",
+               "sha256":  "20e362949c58a70d471f332a30b8305d55ead41fc4d1063785557c2f7f701e63",
+               "size":  692832,
+               "changelog":  "ESP32-C3 OLED v1.0.19 (UI 14 man hinh, MIX mini HUD, canh bao goc duoi-phai)",
+               "downloadUrl":  "https://github.com/phamngocty/tymapwebside/releases/download/fw-c3-1.0.19-s3-1.0.20/tymap_c3_oled_v1.0.19.bin"
+           },
+    "s3":  {
+               "version":  "1.0.20",
+               "sha256":  "574c7298b9d6273451115af91d3cd0395f2810947af62bf3cd36d7df71d5119c",
+               "size":  1112800,
+               "changelog":  "ESP32-S3 GC9A01 v1.0.20",
+               "downloadUrl":  "https://github.com/phamngocty/tymapwebside/releases/download/fw-c3-1.0.19-s3-1.0.20/tymap_s3_gc9a01_v1.0.20.bin"
+           }
+}
