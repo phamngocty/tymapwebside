@@ -8,8 +8,8 @@
            },
     "s3":  {
                "version":  "1.0.20",
-               "sha256":  "574c7298b9d6273451115af91d3cd0395f2810947af62bf3cd36d7df71d5119c",
-               "size":  1112800,
+               "sha256":  "bbe46250bd607bb5c73120046d08a503e2faf71c775cf92f1450be6c38d5143a",
+               "size":  1113056,
                "changelog":  "ESP32-S3 GC9A01 v1.0.20",
                "downloadUrl":  "https://github.com/phamngocty/tymapwebside/releases/download/fw-c3-1.0.19-s3-1.0.20/tymap_s3_gc9a01_v1.0.20.bin"
            }
