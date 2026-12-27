@@ -1,11 +1,11 @@
 {
     "build":  {
-                  "id":  "waze-v1609290",
-                  "buildName":  "v1.12",
-                  "otaBuildId":  1609290,
-                  "sha256":  "7ef1bf2218578bdfe9e11d79ec475cf901fd89138f361d88259fa17a44ef612b",
-                  "size":  170524512,
-                  "downloadUrl":  "https://github.com/phamngocty/tymapwebside/releases/download/waze-v1609290/TYMAP_Waze_full.apk"
+                  "id":  "waze-v1639436",
+                  "buildName":  "v1.22",
+                  "otaBuildId":  1639436,
+                  "sha256":  "23e368bffbd9e3629227a8502a855c8dd85c8fe42be161688e860b82f05d7598",
+                  "size":  170540896,
+                  "downloadUrl":  "https://github.com/phamngocty/tymapwebside/releases/download/waze-v1639436/TYMAP_Waze_full.apk"
               },
-    "changelog":  "TYMAP Waze v1.12 (#1609290)"
+    "changelog":  "TYMAP Waze v1.22 (#1639436)"
 }
