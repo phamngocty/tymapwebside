@@ -1,11 +1,11 @@
 {
     "build":  {
-                  "id":  "waze-v1639807",
-                  "buildName":  "v1.25",
-                  "otaBuildId":  1639807,
-                  "sha256":  "a41401da39955c042a67065153d5858250f09919b9d22b1c74e84a74019f311b",
+                  "id":  "waze-v1639843",
+                  "buildName":  "v1.26",
+                  "otaBuildId":  1639843,
+                  "sha256":  "2ca4649e56a69b6d2ecacf24b089244d97a60829a809267c78592cc15c362330",
                   "size":  170540896,
-                  "downloadUrl":  "https://github.com/phamngocty/tymapwebside/releases/download/waze-v1639807/TYMAP_Waze_full.apk"
+                  "downloadUrl":  "https://github.com/phamngocty/tymapwebside/releases/download/waze-v1639843/TYMAP_Waze_full.apk"
               },
-    "changelog":  "TYMAP Waze v1.25: Fix Google Maps share pin on cold/warm start, wait for native ready, navigate=no preview, Toast feedback"
+    "changelog":  "TYMAP Waze v1.26: Stabilize Google Maps share pin dispatch (MainActivity-only lifecycle, confirmed UrlHandler callback, dedupe, destination coordinates)"
 }
