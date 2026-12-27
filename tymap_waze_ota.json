@@ -1,11 +1,11 @@
 {
     "build":  {
-                  "id":  "waze-v1639478",
-                  "buildName":  "v1.23",
-                  "otaBuildId":  1639478,
-                  "sha256":  "1e1bd472f4a018ad015c4dd71a6937a37580a5fdd10d3938da4fe60025a7ac2a",
+                  "id":  "waze-v1639603",
+                  "buildName":  "v1.24",
+                  "otaBuildId":  1639603,
+                  "sha256":  "ccf42ac20d258d4a2b25de59ea024a1f60fbc82993364d827c878b4b82542e3e",
                   "size":  170540896,
-                  "downloadUrl":  "https://github.com/phamngocty/tymapwebside/releases/download/waze-v1639478/TYMAP_Waze_full.apk"
+                  "downloadUrl":  "https://github.com/phamngocty/tymapwebside/releases/download/waze-v1639603/TYMAP_Waze_full.apk"
               },
-    "changelog":  "TYMAP Waze v1.23 (#1639478)"
+    "changelog":  "TYMAP Waze v1.24: Fix Google Maps short-link share pin and HLP/1 BLE service routing + notification TBT fallback"
 }
