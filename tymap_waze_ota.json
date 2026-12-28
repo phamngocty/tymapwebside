@@ -1,11 +1,11 @@
 {
     "build":  {
-                  "id":  "waze-v1639934",
-                  "buildName":  "v1.28",
-                  "otaBuildId":  1639934,
-                  "sha256":  "e9029b9d14fb70d5a23fdf57883e9d9ec6711c02e6c2987244b9eea208fca4ff",
+                  "id":  "waze-v1640995",
+                  "buildName":  "v1.29",
+                  "otaBuildId":  1640995,
+                  "sha256":  "9384f066355b136c6a184099d72b5e5973e4083fbaf1b38c40b25be7003b26ee",
                   "size":  170540896,
-                  "downloadUrl":  "https://github.com/phamngocty/tymapwebside/releases/download/waze-v1639934/TYMAP_Waze_full.apk"
+                  "downloadUrl":  "https://github.com/phamngocty/tymapwebside/releases/download/waze-v1640995/TYMAP_Waze_full.apk"
               },
-    "changelog":  "TYMAP Waze v1.28: Google Maps navigation auto-switches ESP32 HUD on start and STATUS on stop/stale"
+    "changelog":  "TYMAP Waze v1.29: Force pure HUD mode (never MAP/MIX) on Google Maps navigation and return to STATUS on stop"
 }
