@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TYMAP Waze | Màn Hình HUD Dẫn Đường Waze, Google Maps & Telemetry Xe Máy Thông Minh</title>
+    <title>TYMAP Waze & Sygic HUD | Màn Hình HUD Dẫn Đường & Telemetry Xe Máy Thông Minh</title>
     <!-- SEO & Metadata -->
     <meta name="description"
-        content="Cẩm nang kỹ thuật & Trang giới thiệu chính thức Hệ thống HUD Dẫn Đường TYMAP Waze (Waze Mod + Google Maps Share & HUD Tự Động) cho ESP32-S3 GC9A01 & ESP32-C3 OLED.">
+        content="Cẩm nang kỹ thuật & Trang giới thiệu thương mại Hệ thống HUD Dẫn Đường & Đo Kiểm Điện Áp Bình Xe Máy TYMAP Dual-Boot ESP32-C3 (Android TYMAP BLE & iOS Sygic BLE).">
     <meta name="keywords"
-        content="TYMAP Waze, HUD xe máy, Waze Mod, Google Maps HUD, ESP32-S3 GC9A01, ESP32-C3 OLED, HLP/1">
+        content="TYMAP, HUD xe máy, ESP32-C3, Sygic BLE HUD, đo bình ắc quy, oscilloscope xe máy, dẫn đường xe máy">
     <meta name="author" content="TYMAP Engineering Team">
 
     <!-- Google Fonts: Outfit (Header) + JetBrains Mono (Code/Specs) -->
@@ -1536,7 +1536,6 @@
     </style>
 </head>
 
-
 <body>
 
     <!-- ==================== KHỐI 1: HERO HEADER ==================== -->
@@ -1544,25 +1543,24 @@
         <div class="container">
             <!-- Badges -->
             <div class="badge-row">
-                <span class="badge-pill badge-cyan">DOC ID: TYMAP-WAZE-2026</span>
-                <span class="badge-pill badge-android">WAZE MOD: HLP/1 BLE &amp; SPP</span>
-                <span class="badge-pill badge-ios">GMAPS: SHARE &amp; HUD TỰ ĐỘNG</span>
-                <span class="badge-pill badge-amber">OTA: APP &amp; FIRMWARE TỰ ĐỘNG</span>
+                <span class="badge-pill badge-cyan">DOC ID: TYMAP-C3-PRO-2026</span>
+                <span class="badge-pill badge-android">ANDROID: TYMAP WAZE (HLP/1)</span>
+                <span class="badge-pill badge-ios">OTA_1: IOS SYGIC BLE HUD</span>
+                <span class="badge-pill badge-amber">FACTORY: WEB CAPTIVE PORTAL</span>
             </div>
 
             <!-- Title & Slogan -->
-            <h1 class="hero-title">TYMAP WAZE HUD</h1>
+            <h1 class="hero-title">TYMAP WAZE &amp; HUD</h1>
             <p class="hero-slogan">
-                Hệ Thống <strong>Màn Hình HUD Dẫn Đường Turn-by-Turn, Truyền Bản Đồ Trực Tiếp &amp; Telemetry Xe Máy</strong> — Chạy Trên Nền
-                <strong>Waze Mod (HUD / MAP / MIX / STATUS)</strong> Tích Hợp <strong>Google Maps (Share Vị Trí &amp; Tự Ép HUD Thuần)</strong>
-                Cho Màn Hình Tròn <strong>ESP32-S3 GC9A01</strong> &amp; <strong>ESP32-C3 OLED</strong>.
+                Hệ Thống <strong>Màn Hình HUD Dẫn Đường Turn-by-Turn & Đo Kiểm Telemetry Xe Máy</strong> — Hỗ Trợ 2 Phân Hệ <strong>Android (TYMAP Waze + Google Maps HUD)</strong> &amp; <strong>iOS (Sygic BLE Gốc)</strong> Cho Cả <strong>Màn Tròn ESP32-S3 (240×240)</strong> &amp; <strong>OLED ESP32-C3 (128×64)</strong> Kèm Giao Diện
+                Web Portal Thay Đổi Firmware Trực Quan.
             </p>
 
             <!-- Quick Action Buttons -->
             <div class="hero-actions">
+                <!-- Nút Tải App APK Nổi Bật (Lead CTA) -->
                 <a href="https://github.com/phamngocty/tymapwebside/releases/download/waze-v1640995/TYMAP_Waze_full.apk"
-                    class="btn btn-apk-cta dynamic-apk-link" download="TYMAP_Waze_full.apk"
-                    title="Tải ứng dụng TYMAP Waze APK phiên bản mới nhất cho Android">
+                    class="btn btn-apk-cta dynamic-apk-link" download="TYMAP_Waze_full.apk" title="Tải ứng dụng TYMAP APK phiên bản mới nhất cho Android">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -1577,14 +1575,15 @@
                         <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
                         <line x1="12" y1="18" x2="12.01" y2="18"></line>
                     </svg>
-                    1. Khám Phá Waze Studio
+                    1. Khám Phá Android (TYMAP Waze)
                 </a>
-                <a href="#chap-gmaps" class="btn btn-ios">
+                <a href="#chap-ios" class="btn btn-ios">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path>
-                        <circle cx="12" cy="9" r="2.5"></circle>
+                        <path
+                            d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-4.5a1 1 0 0 1-2 0V7a1 1 0 0 1 2 0z">
+                        </path>
                     </svg>
-                    2. Tích Hợp Google Maps
+                    2. Khám Phá Bản iOS (Sygic HUD)
                 </a>
                 <a href="#chap-factory" class="btn btn-factory">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1593,42 +1592,45 @@
                             d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
                         </path>
                     </svg>
-                    3. Trung Tâm OTA &amp; Firmware
+                    3. Web Portal Đổi OS & Nạp OTA
                 </a>
-                <a href="classic.html" class="btn btn-secondary">
-                    TYMAP Pro Classic
-                </a>
+                <button onclick="window.print()" class="btn btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    In / Xuất PDF
+                </button>
             </div>
 
             <!-- 4 Metrics -->
             <div class="metrics-grid">
                 <div class="metric-card">
-                    <div class="metric-val">HLP/1</div>
-                    <div class="metric-label">Giao Thức BLE &amp; Classic SPP</div>
-                    <div class="metric-desc">Đẩy tốc độ, giới hạn tốc độ, camera, cấm vượt &amp; hướng rẽ ngay cả khi
-                        tắt màn hình điện thoại.</div>
+                    <div class="metric-val">OTA_0</div>
+                    <div class="metric-label">Android TYMAP Waze (HLP/1)</div>
+                    <div class="metric-desc">Dẫn đường Waze (HUD/MAP/MIX/STATUS) + Google Maps tự ép HUD thuần &amp; Share link maps.app.goo.gl.</div>
                 </div>
 
                 <div class="metric-card">
-                    <div class="metric-val">4 CHẾ ĐỘ</div>
-                    <div class="metric-label">HUD • MAP • MIX • STATUS</div>
-                    <div class="metric-desc">Tùy biến giao diện trực quan trên màn tròn ESP32-S3 GC9A01 (240×240) hoặc
-                        OLED ESP32-C3 (128×64).</div>
+                    <div class="metric-val">OTA_1</div>
+                    <div class="metric-label">Phân Vùng iOS (Sygic BLE)</div>
+                    <div class="metric-desc">Giao thức BLE HUD gốc Sygic, mũi tên Vector 48x48, vòng xuyến có số lối ra
+                        & thước đo ắc quy.</div>
                 </div>
 
                 <div class="metric-card">
-                    <div class="metric-val">GMAPS → HUD</div>
-                    <div class="metric-label">Share Vị Trí &amp; Ép HUD Thuần</div>
-                    <div class="metric-desc">Share link <span class="font-mono">maps.app.goo.gl</span> sang Waze, hoặc
-                        dẫn đường Google Maps tự bật HUD &amp; tự về STATUS khi tắt.</div>
+                    <div class="metric-val">192.168.4.1</div>
+                    <div class="metric-label">Web Portal Cấu Hình OS</div>
+                    <div class="metric-desc">Tự động phát Wi-Fi khi bật/tắt chìa khóa 3 lần, chuyển OS & nạp OTA qua
+                        trình duyệt.</div>
                 </div>
 
                 <div class="metric-card">
-                    <div class="metric-val">OTA AUTO</div>
-                    <div class="metric-label">Cập Nhật App &amp; Firmware</div>
-                    <div class="metric-desc">Tự kiểm tra phiên bản mới từ <span
-                            class="font-mono">tymap_waze_ota.json</span> &amp; <span
-                            class="font-mono">tymap_fw_ota.json</span> trong Cài đặt Mod.</div>
+                    <div class="metric-val">16 MẪU</div>
+                    <div class="metric-label">Trimmed-Mean ADC Filter</div>
+                    <div class="metric-desc">Miễn nhiễm hoàn toàn với xung đánh lửa 15.000V của bugi xe máy, đo điện áp
+                        siêu chuẩn.</div>
                 </div>
             </div>
         </div>
@@ -1638,13 +1640,13 @@
     <nav class="sticky-nav-wrapper">
         <div class="container nav-content">
             <a href="#chap-android" class="nav-link nav-android active">
-                🤖 1. Waze Mod (HUD / MAP / MIX)
+                🤖 1. Phân Hệ Android (TYMAP Waze)
             </a>
-            <a href="#chap-gmaps" class="nav-link nav-ios">
-                🗺️ 2. Google Maps &amp; Share Link
+            <a href="#chap-ios" class="nav-link nav-ios">
+                🍎 2. Phân Hệ iOS (Sygic BLE HUD)
             </a>
             <a href="#chap-factory" class="nav-link nav-factory">
-                ⚡ 3. Trung Tâm OTA &amp; Firmware
+                ⚡ 3. Web Portal Đổi OS & Nạp OTA
             </a>
             <a href="#chap-comparison" class="nav-link">
                 📊 4. So Sánh Vượt Trội
@@ -1653,14 +1655,15 @@
                 🔌 5. Đấu Nối 2 Dây Sau Khóa
             </a>
             <a href="#chap-specs" class="nav-link">
-                ⚙️ 6. Thông Số &amp; FAQ
+                ⚙️ 6. Thông Số & FAQ
             </a>
         </div>
     </nav>
 
-    <!-- ==================== CHƯƠNG 1: PHÂN HỆ TYMAP WAZE (HUD / MAP / MIX) ==================== -->
+        <!-- ==================== CHƯƠNG 1: PHÂN HỆ ANDROID (TYMAP WAZE) ==================== -->
     <section id="chap-android">
         <div class="container">
+            <!-- Android Banner -->
             <div class="system-banner banner-android">
                 <div>
                     <h3 style="color: var(--android-color)">
@@ -1669,73 +1672,82 @@
                             <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
                             <line x1="12" y1="18" x2="12.01" y2="18"></line>
                         </svg>
-                        PHÂN HỆ WAZE MOD: HUD LINK HLP/1 (ESP32-S3 GC9A01 &amp; ESP32-C3 OLED)
+                        PHÂN HỆ ANDROID: TYMAP WAZE (Waze Mod + Google Maps HUD)
                     </h3>
-                    <p>Đồng bộ trực tiếp từ ứng dụng <code>TYMAP Waze</code> • Tốc độ GPS, Biển báo tốc độ, Camera, Cấm
-                        vượt &amp; Truyền bản đồ trực tiếp</p>
+                    <p>Mã nguồn: <code>waze/firmware/esp32_s3_gc9a01</code> &amp; <code>esp32_c3_oled</code> • Hỗ trợ cả <strong>Màn tròn 240×240</strong> &amp; <strong>OLED 128×64</strong></p>
                 </div>
-                <span class="badge-pill badge-android" id="wazeBadgeVer">WAZE v1.29 • BLE TYMAP-S3</span>
+                <span class="badge-pill badge-android" id="wazeHeaderBadge">WAZE v1.29 • HLP/1</span>
             </div>
 
-            <!-- Studio Waze Live -->
+            <!-- Chọn loại màn hình mô phỏng -->
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+                <button class="btn-choice active" id="hwBtnS3" onclick="setWazeHardware('s3')" style="padding:10px 16px;">
+                    🔵 Màn Hình Tròn ESP32-S3 (GC9A01 240×240)
+                </button>
+                <button class="btn-choice" id="hwBtnC3" onclick="setWazeHardware('c3')" style="padding:10px 16px;">
+                    📟 Màn Hình Chữ Nhật ESP32-C3 (OLED 128×64)
+                </button>
+            </div>
+
+            <!-- Studio Android Live -->
             <div class="studio-layout">
-                <!-- Bezel OLED -->
-                <div class="oled-bezel">
-                    <div class="canvas-wrapper">
+                <!-- Bezel Màn Hình (Chuyển đổi giữa Tròn 240x240 và OLED 128x64) -->
+                <div class="oled-bezel" id="wazeBezelContainer">
+                    <div class="canvas-wrapper" id="wrapS3Round" style="border-radius:50%; padding:10px; background:#02050b; border:4px solid #1e293b;">
+                        <canvas id="canvasS3Round" width="240" height="240" style="width:240px; height:240px; border-radius:50%; display:block;"></canvas>
+                    </div>
+                    <div class="canvas-wrapper" id="wrapC3Oled" style="display:none;">
                         <canvas id="canvasAndroid" width="128" height="64"></canvas>
                         <div class="canvas-scanlines"></div>
                     </div>
-                    <div class="oled-caption">MÔ PHỎNG MÀN HÌNH ESP32 • TYMAP WAZE (HLP/1)</div>
-                    <button class="btn-capture" onclick="exportOledImage('canvasAndroid', 'tymap_waze_screen')">
+                    <div class="oled-caption" id="wazeBezelCaption">ESP32-S3 GC9A01 • MÀN TRÒN 240×240 (TYMAP WAZE)</div>
+                    <button class="btn-capture" onclick="exportWazeScreen()">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                             <polyline points="7 10 12 15 17 10"></polyline>
                             <line x1="12" y1="15" x2="12" y2="3"></line>
                         </svg>
-                        📸 Tải Ảnh Màn Hình Này (PNG Chuẩn Sắc Nét)
+                        📸 Tải Ảnh Màn Hình Này (PNG Sắc Nét)
                     </button>
                 </div>
 
-                <!-- Controls Waze -->
+                <!-- Controls Android -->
                 <div class="studio-controls">
                     <div class="ctrl-block">
                         <div class="ctrl-title">
                             <span>CHỌN CHẾ ĐỘ HIỂN THỊ (MODE)</span>
                         </div>
                         <div class="btn-grid-4">
-                            <button class="btn-choice active" onclick="setAndroidMode('STATUS')">STATUS (3)</button>
-                            <button class="btn-choice" onclick="setAndroidMode('HUD')">HUD (0)</button>
-                            <button class="btn-choice" onclick="setAndroidMode('MAP')">MAP (1)</button>
-                            <button class="btn-choice" onclick="setAndroidMode('MIX')">MIX (2)</button>
+                            <button class="btn-choice active" onclick="setAndroidMode('STATUS')">STATUS</button>
+                            <button class="btn-choice" onclick="setAndroidMode('HUD')">HUD</button>
+                            <button class="btn-choice" onclick="setAndroidMode('MAP')">MAP</button>
+                            <button class="btn-choice" onclick="setAndroidMode('MIX')">MIX</button>
                         </div>
                     </div>
 
-                    <!-- Sub-styles -->
+                    <!-- Sub-styles lấy đúng từ code S3 / C3 -->
                     <div class="ctrl-block" id="androidSubGroup">
                         <div class="ctrl-title">
-                            <span>BIẾN THỂ GIAO DIỆN (SUB-STYLE)</span>
+                            <span>GIAO DIỆN TRONG CODE FIRMWARE (SUB-STYLE)</span>
                         </div>
-                        <div class="btn-grid-3" id="androidSubBtns">
+                        <div class="btn-grid-2" id="androidSubBtns">
                             <!-- Populated by JS -->
                         </div>
                     </div>
 
-                    <!-- Cảnh báo tốc độ -->
+                    <!-- Cảnh báo tốc độ & Google Maps -->
                     <div class="ctrl-block">
                         <div class="ctrl-title" style="color:var(--red-crimson)">
-                            <span>CẢNH BÁO TỐC ĐỘ &amp; BIỂN BÁO OVERLAY</span>
+                            <span>CẢNH BÁO TỐC ĐỘ &amp; GOOGLE MAPS HUD</span>
                         </div>
-                        <div
-                            style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                             <span style="font-size:12px;">Bật Biển Báo Tốc Độ:</span>
                             <input type="checkbox" id="andWarnToggle" checked onchange="toggleAndroidWarn()">
                         </div>
                         <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
-                            <span>Tốc độ xe: <strong id="andSpeedTxt" style="color:var(--cyan-neon)">68
-                                    km/h</strong></span>
-                            <span>Giới hạn: <strong id="andLimitTxt" style="color:var(--amber-racing)">60
-                                    km/h</strong></span>
+                            <span>Tốc độ xe: <strong id="andSpeedTxt" style="color:var(--cyan-neon)">68 km/h</strong></span>
+                            <span>Giới hạn: <strong id="andLimitTxt" style="color:var(--amber-racing)">60 km/h</strong></span>
                         </div>
                         <input type="range" class="slider-control" min="20" max="110" value="68"
                             oninput="onAndroidSpeedChange(this.value)">
@@ -1749,41 +1761,42 @@
                 </div>
             </div>
 
-            <!-- Gallery Màn hình Waze -->
-            <h4 style="font-size: 18px; font-weight: 700; color: #fff; margin: 30px 0 16px;">Bộ Sưu Tập Màn Hình TYMAP
-                Waze (HUD / MAP / MIX / STATUS)</h4>
-            <div class="gallery-grid" id="galleryAndroid">
-                <!-- Injected via JS -->
-            </div>
+            <!-- Gallery Màn hình Tròn 240x240 (ESP32-S3 GC9A01) -->
+            <h4 style="font-size: 18px; font-weight: 700; color: #fff; margin: 30px 0 16px;">
+                🔵 Bộ Sưu Tập Màn Hình Tròn ESP32-S3 GC9A01 (240×240 — Lấy Từ Code <code>gui_status.cpp / gui_hud.cpp / gui_map.cpp</code>)
+            </h4>
+            <div class="gallery-grid" id="galleryS3Round"></div>
 
-            <!-- Hướng Dẫn Thao Tác Chi Tiết Trên Ứng Dụng TYMAP Waze -->
+            <!-- Gallery Màn hình 128x64 (ESP32-C3 OLED) -->
+            <h4 style="font-size: 18px; font-weight: 700; color: #fff; margin: 30px 0 16px;">
+                📟 Bộ Sưu Tập Màn Hình OLED ESP32-C3 (128×64 — Lấy Từ Code <code>esp32_c3_oled</code>)
+            </h4>
+            <div class="gallery-grid" id="galleryAndroid"></div>
+
+            <!-- Hướng Dẫn Thao Tác Chi Tiết Trên Ứng Dụng Android (TYMAP Waze) -->
             <div class="app-guide-box">
                 <div style="margin-bottom: 24px;">
-                    <div class="section-tag" style="color:var(--android-color)">TYMAP WAZE SETUP GUIDE</div>
+                    <div class="section-tag" style="color:var(--android-color)">TYMAP WAZE ANDROID GUIDE</div>
                     <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 6px;">📱 Cẩm Nang Thao Tác
                         Chi Tiết Trên Ứng Dụng TYMAP Waze</h3>
                     <p style="font-size: 14px; color: var(--text-secondary);">
-                        Thao tác từng bước chuẩn hóa từ cài đặt APK, cấp quyền nền cho tới kết nối BLE GATT
-                        (<code>HUD Link</code>) với ESP32-S3 / ESP32-C3.
+                        Thao tác từng bước chuẩn hóa từ cài đặt <code>TYMAP_Waze_full.apk</code>, cấp quyền chạy nền &amp;
+                        đọc thông báo Google Maps cho đến ghép đôi BLE <code>HUD Link</code> và lăn bánh.
                     </p>
                 </div>
 
                 <div class="app-guide-grid">
-                    <!-- Flow Các Bước -->
                     <div class="app-steps-flow">
                         <div class="app-step-card card-android">
                             <div class="app-step-badge badge-step-and">01</div>
                             <div class="app-step-body">
-                                <h4>Cài Đặt TYMAP Waze APK &amp; Bật Bluetooth <span class="app-perm-tag perm-active">Bước
-                                        Đầu</span></h4>
+                                <h4>Cài Đặt TYMAP Waze APK &amp; Bật Bluetooth <span class="app-perm-tag perm-active">Bước Đầu</span></h4>
                                 <p>Tải file <code>TYMAP_Waze_full.apk</code> về điện thoại Android và cài đặt. Bật sẵn
-                                    <strong>Bluetooth</strong> và <strong>GPS Vị Trí</strong> trên máy.
-                                </p>
+                                    <strong>Bluetooth</strong> và <strong>GPS Vị Trí</strong> trên máy.</p>
                                 <a href="https://github.com/phamngocty/tymapwebside/releases/download/waze-v1640995/TYMAP_Waze_full.apk"
                                     class="dynamic-apk-link" download="TYMAP_Waze_full.apk"
                                     style="display:inline-flex; align-items:center; gap:8px; margin-top:8px; padding:6px 14px; background:rgba(61,220,132,0.15); border:1px solid rgba(61,220,132,0.4); border-radius:8px; color:#fff; text-decoration:none; font-size:12px; font-weight:600; transition:all 0.2s;">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2.5">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                         <polyline points="7 10 12 15 17 10"></polyline>
                                         <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -1796,54 +1809,46 @@
                         <div class="app-step-card card-android">
                             <div class="app-step-badge badge-step-and">02</div>
                             <div class="app-step-body">
-                                <h4>Cấp Quyền Vị Trí, Thiết Bị Lân Cận &amp; Pin Không Hạn Chế <span
-                                        class="app-perm-tag perm-vital">QUAN TRỌNG</span></h4>
-                                <p>Vào <em>Thông tin ứng dụng TYMAP Waze</em> ➜ <strong>Vị trí: Luôn cho phép</strong>,
-                                    <strong>Thiết bị lân cận: Cho phép</strong>, và mục <strong>Pin: Không hạn chế
-                                        (Unrestricted)</strong> để <code>HudLinkService</code> truyền dữ liệu liên tục
-                                    ngay cả khi bạn tắt màn hình đút túi.
-                                </p>
+                                <h4>Cấp Quyền Truy Cập Thông Báo (Cho Google Maps HUD) <span class="app-perm-tag perm-vital">BẮT BUỘC</span></h4>
+                                <p>Vào <em>Cài đặt điện thoại ➜ Ứng dụng ➜ Quyền truy cập đặc biệt ➜ Quyền truy cập thông báo</em> ➜
+                                    Tìm <strong>"TYMAP Waze"</strong> và gạt <strong>BẬT</strong>. Khi bạn dẫn đường bằng Google Maps,
+                                    app sẽ đọc mũi tên &amp; khoảng cách, tự khóa màn hình ESP32 sang <strong>chế độ HUD thuần</strong>
+                                    (không mở MAP/MIX) và tự trả về <strong>STATUS</strong> khi tắt dẫn đường.</p>
                             </div>
                         </div>
 
                         <div class="app-step-card card-android">
                             <div class="app-step-badge badge-step-and">03</div>
                             <div class="app-step-body">
-                                <h4>Kết Nối ESP32 Trong Cài Đặt Mod ➜ HUD Link <span
-                                        class="app-perm-tag perm-active">KẾT NỐI BLE</span></h4>
-                                <p>Mở <strong>TYMAP Waze</strong> ➜ vào <strong>Cài đặt Mod ➜ Thiết bị ➜ HUD
-                                        Link</strong> ➜ chọn <strong>BLE GATT</strong> ➜ chọn thiết bị
-                                    <code>TYMAP-S3</code> (hoặc mạch OLED của bạn) ➜ gạt <strong>BẬT HUD Link</strong>.
-                                </p>
+                                <h4>Tắt Tối Ưu Hóa Pin &amp; Vị Trí Luôn Cho Phép <span class="app-perm-tag perm-vital">QUAN TRỌNG</span></h4>
+                                <p>Vào <em>Thông tin ứng dụng TYMAP Waze ➜ Pin</em> ➜ Chọn <strong>"Không hạn chế" (Unrestricted)</strong>,
+                                    Vị trí chọn <strong>Luôn cho phép</strong>. Giúp dịch vụ <code>HudLinkService</code> truyền dữ liệu ổn định
+                                    ngay cả khi tắt màn hình đút túi.</p>
                             </div>
                         </div>
 
                         <div class="app-step-card card-android">
                             <div class="app-step-badge badge-step-and">04</div>
                             <div class="app-step-body">
-                                <h4>Chọn Chế Độ HUD / MAP / MIX Trên Nút Nổi <span
-                                        class="app-perm-tag perm-active">HIỂN THỊ</span></h4>
-                                <p>Khi bắt đầu dẫn đường trên Waze, màn hình rời tự chuyển từ <strong>STATUS</strong>
-                                    sang chế độ dẫn đường bạn đã chọn (<strong>HUD</strong> mũi tên, <strong>MAP</strong>
-                                    truyền bản đồ, hoặc <strong>MIX</strong> kết hợp). Bấm nút nổi hoặc nút
-                                    <code>MODE</code> trên mạch để đổi nhanh.
-                                </p>
+                                <h4>Kết Nối ESP32 Trong Cài Đặt Mod ➜ HUD Link <span class="app-perm-tag perm-active">KẾT NỐI BLE</span></h4>
+                                <p>Mở <strong>TYMAP Waze</strong> ➜ <strong>Cài đặt Mod ➜ Thiết bị ➜ HUD Link</strong> ➜ chọn
+                                    <strong>BLE GATT</strong> ➜ chọn <code>TYMAP-S3</code> (hoặc <code>TYMAP</code> OLED) ➜ bật công tắc
+                                    <strong>HUD Link</strong>.</p>
                             </div>
                         </div>
 
                         <div class="app-step-card card-android">
                             <div class="app-step-badge badge-step-and">05</div>
                             <div class="app-step-body">
-                                <h4>Tắt Màn Hình Điện Thoại &amp; Lăn Bánh An Toàn <span
-                                        class="app-perm-tag perm-active">HOÀN TẤT</span></h4>
-                                <p>Nhờ foreground service <code>HudLinkService</code>, tốc độ, camera phạt nguội, vùng
-                                    cấm vượt và hướng rẽ vẫn đẩy đều sang màn hình xe máy kể cả khi điện thoại tắt màn
-                                    hình — mát máy và siêu tiết kiệm pin.</p>
+                                <h4>Dẫn Đường Waze Hoặc Share Từ Google Maps <span class="app-perm-tag perm-active">HOÀN TẤT</span></h4>
+                                <p>Dẫn đường trực tiếp trên Waze (chọn <code>HUD</code> / <code>MAP</code> / <code>MIX</code>), hoặc bấm
+                                    <strong>Chia sẻ (Share)</strong> link <code>maps.app.goo.gl</code> từ Google Maps sang <strong>TYMAP Waze</strong>
+                                    để ghim điểm đến &amp; dẫn đường ngay.</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Mockup Smartphone Waze -->
+                    <!-- Mockup Smartphone TYMAP Waze -->
                     <div class="phone-mockup-frame">
                         <div class="phone-app-screen">
                             <div class="phone-app-header">
@@ -1857,47 +1862,38 @@
                             </div>
 
                             <div class="phone-card">
-                                <div class="phone-card-label">Thiết Bị HUD Link Đang Kết Nối</div>
-                                <div
-                                    style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+                                <div class="phone-card-label">Thiết Bị HUD Link</div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
                                     <div>
-                                        <div style="font-size:13px; font-weight:700; color:#fff;">TYMAP-S3 (GC9A01)
-                                        </div>
-                                        <div style="font-size:10px; color:var(--text-muted); font-family:'JetBrains Mono'">
-                                            Transport: BLE GATT • HLP/1</div>
+                                        <div style="font-size:13px; font-weight:700; color:#fff;">TYMAP-S3 / OLED</div>
+                                        <div style="font-size:10px; color:var(--text-muted); font-family:'JetBrains Mono'">BLE GATT • HLP/1</div>
                                     </div>
-                                    <span
-                                        style="background:var(--android-color); color:#000; font-size:10px; font-weight:800; padding:3px 8px; border-radius:6px;">ONLINE</span>
+                                    <span style="background:var(--android-color); color:#000; font-size:10px; font-weight:800; padding:3px 8px; border-radius:6px;">READY</span>
                                 </div>
                             </div>
 
                             <div class="phone-card">
                                 <div class="phone-card-label">Chế Độ Hiển Thị ESP32</div>
                                 <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:6px;">
-                                    <span
-                                        style="text-align:center; padding:6px 4px; border-radius:6px; background:rgba(0,240,255,0.2); border:1px solid var(--cyan-neon); font-size:10px; font-weight:700; color:#fff;">HUD</span>
-                                    <span
-                                        style="text-align:center; padding:6px 4px; border-radius:6px; background:rgba(255,255,255,0.04); border:1px solid var(--border-dim); font-size:10px; color:var(--text-secondary);">MAP</span>
-                                    <span
-                                        style="text-align:center; padding:6px 4px; border-radius:6px; background:rgba(255,255,255,0.04); border:1px solid var(--border-dim); font-size:10px; color:var(--text-secondary);">MIX</span>
-                                    <span
-                                        style="text-align:center; padding:6px 4px; border-radius:6px; background:rgba(255,255,255,0.04); border:1px solid var(--border-dim); font-size:10px; color:var(--text-secondary);">STATUS</span>
+                                    <span style="text-align:center; padding:6px 4px; border-radius:6px; background:rgba(0,240,255,0.2); border:1px solid var(--cyan-neon); font-size:10px; font-weight:700; color:#fff;">HUD</span>
+                                    <span style="text-align:center; padding:6px 4px; border-radius:6px; background:rgba(255,255,255,0.04); border:1px solid var(--border-dim); font-size:10px; color:var(--text-secondary);">MAP</span>
+                                    <span style="text-align:center; padding:6px 4px; border-radius:6px; background:rgba(255,255,255,0.04); border:1px solid var(--border-dim); font-size:10px; color:var(--text-secondary);">MIX</span>
+                                    <span style="text-align:center; padding:6px 4px; border-radius:6px; background:rgba(255,255,255,0.04); border:1px solid var(--border-dim); font-size:10px; color:var(--text-secondary);">STATUS</span>
                                 </div>
                             </div>
 
                             <div class="phone-card" style="border-color:rgba(61,220,132,0.3);">
-                                <div class="phone-card-label" style="color:var(--android-color)">Live Telemetry HLP/1
+                                <div class="phone-card-label" style="color:var(--android-color)">Google Maps &amp; OTA</div>
+                                <div class="phone-toggle-row">
+                                    <span style="font-size:11px;">Google Maps → Pure HUD</span>
+                                    <div class="toggle-switch-mock on"></div>
                                 </div>
                                 <div class="phone-toggle-row">
-                                    <span style="font-size:11px;">Tốc độ / Giới hạn</span>
-                                    <span class="font-mono" style="font-size:11px; color:#34d399;">48 / 50 km/h</span>
+                                    <span style="font-size:11px;">Share maps.app.goo.gl</span>
+                                    <div class="toggle-switch-mock on"></div>
                                 </div>
                                 <div class="phone-toggle-row">
-                                    <span style="font-size:11px;">Cảnh báo phía trước</span>
-                                    <span class="font-mono" style="font-size:11px; color:#fbbf24;">Camera 300m</span>
-                                </div>
-                                <div class="phone-toggle-row">
-                                    <span style="font-size:11px;">Chạy nền khi tắt màn</span>
+                                    <span style="font-size:11px;">Tắt dẫn đường → STATUS</span>
                                     <div class="toggle-switch-mock on"></div>
                                 </div>
                             </div>
@@ -1908,35 +1904,37 @@
         </div>
     </section>
 
-    <!-- ==================== CHƯƠNG 2: TÍCH HỢP GOOGLE MAPS -> HUD ==================== -->
-    <section id="chap-gmaps">
+<!-- ==================== CHƯƠNG 2: PHÂN HỆ IOS (SYGIC BLE HUD) ==================== -->
+    <section id="chap-ios">
         <div class="container">
+            <!-- iOS Banner -->
             <div class="system-banner banner-ios">
                 <div>
                     <h3 style="color: var(--ios-color)">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
-                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path>
-                            <circle cx="12" cy="9" r="2.5"></circle>
+                            <path
+                                d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-4.5a1 1 0 0 1-2 0V7a1 1 0 0 1 2 0z">
+                            </path>
                         </svg>
-                        TÍCH HỢP GOOGLE MAPS: SHARE VỊ TRÍ &amp; ÉP CHẾ ĐỘ HUD THUẦN
+                        PHÂN HỆ IOS: FIRMWARE SYGIC BLE HUD (Phân vùng ota_1)
                     </h3>
-                    <p>Hỗ trợ cả 2 cách: Chia sẻ link <code>maps.app.goo.gl</code> sang Waze, hoặc dẫn đường trực tiếp
-                        trên Google Maps đẩy mũi tên sang ESP32 ở chế độ <strong>HUD thuần</strong></p>
+                    <p>Mã nguồn: <code>firmware_sygic_ble/src/main.cpp</code> • Giao thức Sygic BLE Service gốc cho
+                        iPhone</p>
                 </div>
-                <span class="badge-pill badge-ios">GMAPS → HUD • AUTO STATUS</span>
+                <span class="badge-pill badge-ios">OTA_1 • 1.43 MB</span>
             </div>
 
-            <!-- Studio Google Maps HUD Live -->
+            <!-- Studio iOS Live -->
             <div class="studio-layout">
-                <!-- Bezel OLED Google Maps HUD -->
+                <!-- Bezel OLED iOS -->
                 <div class="oled-bezel">
                     <div class="canvas-wrapper">
                         <canvas id="canvasIos" width="128" height="64"></canvas>
                         <div class="canvas-scanlines"></div>
                     </div>
-                    <div class="oled-caption" id="gmapsSimCaption">GOOGLE MAPS NAV → ÉP HUD THUẦN (KHÔNG MỞ MAP)</div>
-                    <button class="btn-capture" onclick="exportOledImage('canvasIos', 'tymap_gmaps_hud_screen')">
+                    <div class="oled-caption">ESP32-C3 • IOS SYGIC BLE HUD (SH1106 128x64)</div>
+                    <button class="btn-capture" onclick="exportOledImage('canvasIos', 'tymap_sygic_screen')">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -1947,150 +1945,263 @@
                     </button>
                 </div>
 
-                <!-- Controls Google Maps HUD -->
+                <!-- Controls iOS -->
                 <div class="studio-controls">
                     <div class="ctrl-block">
                         <div class="ctrl-title">
-                            <span>TRẠNG THÁI DẪN ĐƯỜNG GOOGLE MAPS</span>
+                            <span>TRẠNG THÁI HIỂN THỊ (SYGIC)</span>
                         </div>
-                        <div class="btn-grid-2">
-                            <button class="btn-choice active" id="gmapsBtnStart" onclick="setGmapsState(true)">▶ Đang Dẫn
-                                Đường (Tự Vào HUD)</button>
-                            <button class="btn-choice" id="gmapsBtnStop" onclick="setGmapsState(false)">⏹ Tắt Dẫn Đường
-                                (Về STATUS)</button>
+                        <div class="btn-grid-3">
+                            <button class="btn-choice active" onclick="setIosMode('TURN')">Mũi Tên Rẽ</button>
+                            <button class="btn-choice" onclick="setIosMode('ROUNDABOUT')">Vòng Xuyến</button>
+                            <button class="btn-choice" onclick="setIosMode('IDLE')">Màn Chờ (Idle)</button>
                         </div>
                     </div>
 
-                    <div class="ctrl-block">
+                    <!-- Hướng Rẽ Sygic -->
+                    <div class="ctrl-block" id="iosTurnGroup">
                         <div class="ctrl-title">
-                            <span>CHỌN MŨI TÊN CHỈ DẪN GOOGLE MAPS</span>
+                            <span>HƯỚNG RẼ (DIRECTION CODE)</span>
                         </div>
                         <div class="btn-grid-4">
-                            <button class="btn-choice active" onclick="setIosDir(8)">↰ Rẽ Trái</button>
-                            <button class="btn-choice" onclick="setIosDir(10)">↱ Rẽ Phải</button>
-                            <button class="btn-choice" onclick="setIosDir(6)">↑ Đi Thẳng</button>
-                            <button class="btn-choice" onclick="setIosDir(12)">⟲ Vòng Xuyến</button>
+                            <button class="btn-choice active" onclick="setIosDir(8, '150 M')">Rẽ Trái</button>
+                            <button class="btn-choice" onclick="setIosDir(10, '80 M')">Rẽ Phải</button>
+                            <button class="btn-choice" onclick="setIosDir(13, '1.2 KM')">Đi Thẳng</button>
+                            <button class="btn-choice" onclick="setIosDir(14, '50 M')">Quay Đầu</button>
                         </div>
                     </div>
 
-                    <div class="ctrl-block">
+                    <!-- Vòng xuyến lối ra -->
+                    <div class="ctrl-block" id="iosRoundGroup" style="display:none;">
                         <div class="ctrl-title">
-                            <span>KHOẢNG CÁCH &amp; LỐI RA</span>
+                            <span>SỐ LỐI RA THOÁT VÒNG XUYẾN</span>
                         </div>
-                        <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
-                            <span>Khoảng cách: <strong id="iosDistTxt" style="color:var(--ios-color)">180
-                                    m</strong></span>
-                            <span>Lối ra vòng xuyến: <strong id="iosExitTxt" style="color:#fff">2</strong></span>
+                        <div class="btn-grid-4">
+                            <button class="btn-choice" onclick="setIosExit(1)">Lối 1</button>
+                            <button class="btn-choice active" onclick="setIosExit(2)">Lối 2</button>
+                            <button class="btn-choice" onclick="setIosExit(3)">Lối 3</button>
+                            <button class="btn-choice" onclick="setIosExit(4)">Lối 4</button>
                         </div>
-                        <input type="range" class="slider-control" min="20" max="900" step="10" value="180"
-                            oninput="onIosDistChange(this.value)">
+                    </div>
+
+                    <!-- Biển báo tốc độ Sygic -->
+                    <div class="ctrl-block">
+                        <div class="ctrl-title" style="color:var(--amber-racing)">
+                            <span>BIỂN BÁO TỐC ĐỘ GIỚI HẠN SYGIC</span>
+                        </div>
+                        <div class="btn-grid-4">
+                            <button class="btn-choice" onclick="setIosLimit(0)">Tắt Biển</button>
+                            <button class="btn-choice" onclick="setIosLimit(50)">50 km/h</button>
+                            <button class="btn-choice active" onclick="setIosLimit(60)">60 km/h</button>
+                            <button class="btn-choice" onclick="setIosLimit(80)">80 km/h</button>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Cẩm Nang Thao Tác Google Maps -->
-            <div class="app-guide-box" style="border-color: rgba(0, 153, 255, 0.25);">
+            <!-- Gallery Màn hình iOS -->
+            <h4 style="font-size: 18px; font-weight: 700; color: #fff; margin: 30px 0 16px;">Bộ Sưu Tập Màn Hình iOS
+                (Sygic BLE HUD)</h4>
+            <div class="gallery-grid" id="galleryIos">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Hướng Dẫn Thao Tác Chi Tiết Trên Ứng Dụng Sygic GPS (iPhone/iOS) -->
+            <div class="app-guide-box">
                 <div style="margin-bottom: 24px;">
-                    <div class="section-tag" style="color:var(--ios-color)">GOOGLE MAPS INTEGRATION GUIDE</div>
-                    <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 6px;">🗺️ Cẩm Nang Dùng
-                        Google Maps Chung Với TYMAP Waze</h3>
+                    <div class="section-tag" style="color:var(--ios-color)">IOS SYGIC BLE GUIDE</div>
+                    <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 6px;">📱 Cẩm Nang Mở Khóa
+                        & Thao Tác Ứng Dụng Sygic GPS Trên iPhone</h3>
                     <p style="font-size: 14px; color: var(--text-secondary);">
-                        Thiết kế chuyên biệt để bạn dùng Google Maps quen thuộc mà vẫn có mũi tên chỉ đường sắc nét trên
-                        màn hình rời ESP32 — không bị nhảy sang chế độ MAP rối mắt và tự về màn hình chờ khi kết thúc.
+                        Tính năng BLE HUD là giao thức truyền dữ liệu điều hướng độc quyền của hãng Sygic dành cho màn
+                        hình Head-Up Display. Biker chỉ cần mở khóa 1 lần duy nhất theo các bước bí kíp sau:
                     </p>
                 </div>
 
                 <div class="app-guide-grid">
+                    <!-- Flow Các Bước iOS -->
                     <div class="app-steps-flow">
                         <div class="app-step-card card-ios">
                             <div class="app-step-badge badge-step-ios">01</div>
                             <div class="app-step-body">
-                                <h4>Cấp Quyền Truy Cập Thông Báo (Notification Access) <span
-                                        class="app-perm-tag perm-vital">BẮT BUỘC</span></h4>
-                                <p>Vào <em>Cài đặt Android ➜ Ứng dụng ➜ Quyền truy cập đặc biệt ➜ Quyền truy cập thông
-                                        báo</em> ➜ gạt <strong>BẬT cho TYMAP Waze</strong>. Quyền này giúp app đọc icon
-                                    mũi tên &amp; khoảng cách khi Google Maps dẫn đường.</p>
+                                <h4>Tải App Sygic & Bật Bluetooth Trên iPhone <span class="app-perm-tag perm-active">APP
+                                        STORE</span></h4>
+                                <p>Tải ứng dụng <strong>Sygic GPS Navigation & Maps</strong> miễn phí từ Apple App
+                                    Store. Đảm bảo iPhone đã bật Bluetooth trong Trung tâm điều khiển (Control Center).
+                                </p>
+                                <a href="https://apps.apple.com/us/app/sygic-gps-navigation-maps/id585193266" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:8px; padding:6px 14px; background:rgba(0,153,255,0.15); border:1px solid rgba(0,153,255,0.4); border-radius:8px; color:#fff; text-decoration:none; font-size:12px; font-weight:600; transition:all 0.2s;">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.64-.78 1.08-1.87.96-2.96-.93.04-2.06.62-2.73 1.4-.59.68-1.11 1.79-.97 2.85 1.04.08 2.1-.51 2.74-1.29z"/></svg>
+                                    🍎 Tải Sygic GPS Trên App Store ↗
+                                </a>
                             </div>
                         </div>
 
                         <div class="app-step-card card-ios">
                             <div class="app-step-badge badge-step-ios">02</div>
                             <div class="app-step-body">
-                                <h4>Cách 1 — Share Vị Trí Từ Google Maps Sang TYMAP Waze <span
-                                        class="app-perm-tag perm-active">SHARE LINK</span></h4>
-                                <p>Trên Google Maps, chọn điểm đến ➜ bấm <strong>Chia sẻ (Share)</strong> ➜ chọn icon
-                                    <strong>TYMAP Waze</strong>. App tự giải mã link rút gọn
-                                    <code>maps.app.goo.gl</code>, tọa độ <code>@lat,lng</code> để ghim và mở dẫn đường
-                                    trực tiếp trên Waze.</p>
+                                <h4>Mở Menu Cài Đặt Ứng Dụng <span class="app-perm-tag perm-active">SETTINGS</span></h4>
+                                <p>Mở app Sygic ➜ Chạm vào biểu tượng <strong>Menu 3 gạch</strong> (góc trên bên trái
+                                    màn hình chính) ➜ Chọn mục <strong>Cài đặt (Settings)</strong> có biểu tượng bánh
+                                    răng.</p>
                             </div>
                         </div>
 
                         <div class="app-step-card card-ios">
                             <div class="app-step-badge badge-step-ios">03</div>
                             <div class="app-step-body">
-                                <h4>Cách 2 — Dẫn Đường Google Maps ➜ Tự Ép HUD Thuần <span
-                                        class="app-perm-tag perm-active">PURE HUD</span></h4>
-                                <p>Nếu bạn muốn chạy luôn bằng <strong>Google Maps</strong>, chỉ cần bấm <strong>Bắt
-                                        đầu (Start)</strong>. TYMAP Waze tự nhận diện thông báo dẫn đường, tắt
-                                    <code>MapCaptureService</code> và ép ESP32 vào <strong>chế độ HUD thuần
-                                        (<code>HUD_MODE</code>)</strong> — chỉ hiện mũi tên rẽ + khoảng cách + tên
-                                    đường, tuyệt đối không mở MAP/MIX.</p>
+                                <h4>Vào Mục Thông Tin & Giới Thiệu <span class="app-perm-tag perm-active">INFO /
+                                        ABOUT</span></h4>
+                                <p>Cuộn danh sách xuống dưới cùng ➜ Nhấp vào dòng <strong>Thông tin (Info)</strong> ➜
+                                    Chọn tiếp dòng <strong>Giới thiệu (About)</strong> hiển thị số phiên bản ứng dụng.
+                                </p>
                             </div>
                         </div>
 
                         <div class="app-step-card card-ios">
                             <div class="app-step-badge badge-step-ios">04</div>
                             <div class="app-step-body">
-                                <h4>Tự Động Trả Về Chế Độ Chờ STATUS Khi Dừng <span
-                                        class="app-perm-tag perm-active">AUTO STATUS</span></h4>
-                                <p>Ngay khi bạn bấm <strong>Thoát</strong> dẫn đường trên Google Maps (hoặc tắt thông báo
-                                    chỉ đường), TYMAP Waze tự động gửi lệnh đưa màn hình ESP32 trở lại <strong>chế độ
-                                        chờ <code>STATUS</code></strong> (đồng hồ &amp; điện áp bình).</p>
+                                <h4>Chạm Nhanh 3 Lần Mở Khóa Menu Ẩn (Triple Tap) <span
+                                        class="app-perm-tag perm-vital">BÍ KÍP CỐT LÕI</span></h4>
+                                <p>Dùng ngón tay <strong>chạm nhanh 3 lần liên tiếp (Triple Tap)</strong> vào bất kỳ
+                                    dòng chữ phiên bản nào trên trang Giới thiệu. Màn hình iPhone sẽ rung nhẹ phản hồi
+                                    và xuất hiện thêm dòng menu ẩn <strong>"About"</strong> ở trên đỉnh trang!</p>
+                            </div>
+                        </div>
+
+                        <div class="app-step-card card-ios">
+                            <div class="app-step-badge badge-step-ios">05</div>
+                            <div class="app-step-body">
+                                <h4>Kích Hoạt BLE HUD & Bấm "Start" <span class="app-perm-tag perm-vital">KẾT NỐI</span>
+                                </h4>
+                                <p>Bấm vào dòng <strong>"About"</strong> vừa mở khóa ➜ Chọn mục <strong>BLE HUD</strong>
+                                    ➜ Nhấn nút <strong>"Start"</strong>. iPhone sẽ tự động quét Bluetooth và kết nối với
+                                    thiết bị <code>ESP32 HUD</code>.</p>
+                            </div>
+                        </div>
+
+                        <div class="app-step-card card-ios">
+                            <div class="app-step-badge badge-step-ios">06</div>
+                            <div class="app-step-body">
+                                <h4>Nhập Điểm Đến & Khởi Hành <span class="app-perm-tag perm-active">HOÀN TẤT</span>
+                                </h4>
+                                <p>Quay lại màn hình bản đồ Sygic, nhập điểm đến và bấm "Dẫn đường". Màn hình xe máy sẽ
+                                    tự động hiện mũi tên Vector 48x48, cự ly và biển báo tốc độ mà không cần cắm bất kỳ
+                                    sợi dây nào!</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Mockup Google Maps -> TYMAP Waze -->
+                    <!-- Mockup Smartphone iPhone iOS -->
                     <div class="phone-mockup-frame">
                         <div class="phone-app-screen">
                             <div class="phone-app-header">
                                 <div class="phone-app-title">
-                                    <span style="color:var(--ios-color)">🗺️ Google Maps Bridge</span>
+                                    <span style="color:var(--ios-color)">🍎 Sygic Navigation</span>
                                 </div>
                                 <span class="phone-status-pill"
                                     style="background:rgba(0,153,255,0.15); color:var(--ios-color); border:1px solid rgba(0,153,255,0.35);">
-                                    PURE HUD LOCKED
+                                    ● BLE HUD ACTIVE
                                 </span>
                             </div>
 
-                            <div class="phone-card" style="border-color:rgba(0,153,255,0.3);">
-                                <div class="phone-card-label" style="color:var(--ios-color)">Trạng Thái Đồng Bộ</div>
-                                <div class="phone-toggle-row">
-                                    <span style="font-size:11px;">Nguồn dẫn đường</span>
-                                    <span class="font-mono" style="font-size:11px; color:#60a5fa;">Google Maps</span>
+                            <div class="phone-item-box">
+                                <div class="phone-item-header">
+                                    <span>TRẠNG THÁI GIAO THỨC BLE HUD</span>
+                                    <span style="color:var(--ios-color)">CONNECTED</span>
                                 </div>
-                                <div class="phone-toggle-row">
-                                    <span style="font-size:11px;">Chế độ ép trên ESP32</span>
-                                    <span class="font-mono" style="font-size:11px; color:#34d399;">HUD_MODE (0)</span>
+                                <div style="font-size:14px; font-weight:700; color:#fff;">ESP32 HUD (Sygic Protocol)
                                 </div>
-                                <div class="phone-toggle-row">
-                                    <span style="font-size:11px;">Chụp bản đồ MAP/MIX</span>
-                                    <span class="font-mono" style="font-size:11px; color:#f87171;">OFF (Đã khóa)</span>
-                                </div>
-                                <div class="phone-toggle-row">
-                                    <span style="font-size:11px;">Khi tắt dẫn đường</span>
-                                    <span class="font-mono" style="font-size:11px; color:#fbbf24;">STATUS_MODE (3)</span>
+                                <div
+                                    style="font-size:11px; color:#94a3b8; font-family:'JetBrains Mono'; margin-top:2px;">
+                                    UUID: DD3F0AD1-6239-4E1F-81F1...
                                 </div>
                             </div>
 
-                            <div class="phone-card">
-                                <div class="phone-card-label">Share Link Hỗ Trợ</div>
-                                <div style="font-size:11px; color:var(--text-secondary); line-height:1.5; margin-top:4px;">
-                                    • <span class="font-mono">maps.app.goo.gl/...</span><br>
-                                    • <span class="font-mono">goo.gl/maps/...</span><br>
-                                    • Tọa độ <span class="font-mono">@lat,lng</span> &amp; <span
-                                        class="font-mono">q=lat,lng</span>
+                            <div class="phone-item-box">
+                                <div class="phone-item-header">
+                                    <span>MENU NHÀ PHÁT TRIỂN ẨN (UNLOCKED)</span>
                                 </div>
+                                <div style="font-size:11px; color:#38bdf8; line-height:1.6;">
+                                    ✓ Đã mở khóa Menu bí mật (Triple Tap)<br>
+                                    ✓ Chế độ BLE HUD: <strong>Đang chạy (Running)</strong><br>
+                                    ✓ Tự động kết nối lại khi mở khóa xe
+                                </div>
+                            </div>
+
+                            <div class="phone-nav-banner"
+                                style="background:linear-gradient(135deg, rgba(0,153,255,0.15), rgba(176,38,255,0.15)); border-color:rgba(0,153,255,0.3);">
+                                <div style="font-size:24px;">🏎️</div>
+                                <div>
+                                    <div style="font-size:11px; font-weight:700; color:var(--ios-color)">SYGIC GPS ĐANG
+                                        ĐẨY SANG OLED</div>
+                                    <div style="font-size:13px; font-weight:700; color:#fff;">Mũi tên rẽ: TRÁI • 150 M
+                                    </div>
+                                    <div style="font-size:11px; color:#94a3b8;">Biển báo: [60] km/h • Vòng xuyến: Lối 2
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="phone-item-box">
+                                <div class="phone-item-header">
+                                    <span>CHẾ ĐỘ TIẾT KIỆM PIN IPHONE</span>
+                                </div>
+                                <div style="font-size:11px; color:#94a3b8;">
+                                    Giao thức Bluetooth LE tiêu thụ &lt;1% pin/giờ. Biker có thể tắt màn hình iPhone,
+                                    đút túi áo mà thông tin vẫn đẩy liên tục sang xe máy!
+                                </div>
+                            </div>
+
+                            <button class="phone-action-btn" style="background:var(--ios-color); color:#fff;">
+                                BẮT ĐẦU HÀNH TRÌNH SYGIC
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Hướng Dẫn Thao Tác Sygic iOS (User có thể dán link video vào đây) -->
+                <div class="video-guide-section">
+                    <div class="video-header-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                        <div>
+                            <span class="badge-pill badge-ios" style="margin-bottom:6px;">VIDEO HƯỚNG DẪN THỰC
+                                CHIẾN</span>
+                            <h4 style="font-size:16px; font-weight:700; color:#fff;">🎬 Video Hướng Dẫn Mở Khóa Menu Ẩn
+                                & Kết Nối Sygic BLE HUD Trên iPhone</h4>
+                            <p style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Xem video hướng dẫn
+                                thao tác chạm 3 lần (Triple Tap) mở khóa BLE HUD và kết nối tự động.</p>
+                        </div>
+                        <a href="https://apps.apple.com/us/app/sygic-gps-navigation-maps/id585193266" target="_blank" class="btn btn-ios" style="padding:9px 18px; font-size:13px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.64-.78 1.08-1.87.96-2.96-.93.04-2.06.62-2.73 1.4-.59.68-1.11 1.79-.97 2.85 1.04.08 2.1-.51 2.74-1.29z"/></svg>
+                            🍎 Tải App Sygic Trên App Store ↗
+                        </a>
+                    </div>
+
+                    <div class="video-wrapper-16-9">
+                        <!-- ========================================================================= -->
+                        <!-- [CHỖ DÁN LINK VIDEO IOS SYGIC CỦA BẠN]:                                   -->
+                        <!-- 1. Nếu dùng YouTube: Thay mã video vào src="https://www.youtube.com/embed/VIDEO_ID" -->
+                        <!-- 2. Nếu dùng file MP4: Bỏ comment thẻ <video> bên dưới và điền đường dẫn   -->
+                        <!-- ========================================================================= -->
+                        <iframe id="videoPlayerIos" src="https://www.youtube.com/embed/A07E5Jn--p4"
+                            title="Video hướng dẫn mở khóa Sygic iOS BLE HUD"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+
+                        <!-- Khung Placeholder ẩn khi đã có video -->
+                        <div class="video-placeholder-overlay" id="videoPlaceholderIos" style="display:none;">
+                            <div class="play-btn-pulse play-ios"
+                                onclick="alert('Vui lòng mở file docs/index.html và dán link video vào thẻ iframe có id=videoPlayerIos!')">
+                                ▶
+                            </div>
+                            <h4 style="font-size:16px; font-weight:700; margin-bottom:6px; color:#fff;">VIDEO DEMO THAO
+                                TÁC SYGIC IPHONE</h4>
+                            <p style="font-size:12px; color:#94a3b8; max-width:440px;">
+                                Video quay chi tiết thao tác mở khóa menu ẩn của Sygic GPS trên iPhone và kích hoạt dịch
+                                vụ BLE HUD.
+                            </p>
+                            <div class="video-link-hint">
+                                📌 [CHỖ DÁN LINK VIDEO]: Mở file docs/index.html ➜ Tìm dòng
+                                <code>id="videoPlayerIos" src="..."</code> để dán link YouTube / MP4
                             </div>
                         </div>
                     </div>
@@ -2099,83 +2210,121 @@
         </div>
     </section>
 
-    <!-- ==================== CHƯƠNG 3: TRUNG TÂM TẢI VỀ & CẬP NHẬT OTA ==================== -->
+    <!-- ==================== CHƯƠNG 3: MÀN HÌNH WEB ĐỔI OS & NẠP OTA (TYMAP-FACTORY) ==================== -->
     <section id="chap-factory">
         <div class="container">
+            <!-- Factory Banner -->
             <div class="system-banner banner-factory">
                 <div>
                     <h3 style="color: var(--amber-racing)">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
-                            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                            </path>
                         </svg>
-                        TRUNG TÂM TẢI VỀ OTA &amp; NẠP FIRMWARE (TYMAP WAZE)
+                        GIAO DIỆN WEB FACTORY PORTAL (Cấu hình thay đổi FW & Chuyển OS)
                     </h3>
-                    <p>Phiên bản được đồng bộ trực tiếp từ <code>tymap_waze_ota.json</code> và
-                        <code>tymap_fw_ota.json</code> trên kho <code>phamngocty/tymapwebside</code></p>
+                    <p>Mã nguồn: <code>tymap-factory/src/main.cpp</code> • Web Captive Portal phát Wi-Fi
+                        <code>192.168.4.1</code> khi bật/tắt chìa khóa 3 lần
+                    </p>
                 </div>
-                <span class="badge-pill badge-amber">AUTO SYNC OTA</span>
+                <span class="badge-pill badge-amber">FACTORY • 1.0 MB</span>
             </div>
 
-            <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 0;">
-                <!-- Card 1: App Android TYMAP Waze -->
-                <div class="metric-card" style="text-align:left; border-color: rgba(61,220,132,0.35);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                        <span class="badge-pill badge-android">ANDROID APK</span>
-                        <span class="font-mono" id="otaAppVer" style="color:var(--android-color); font-weight:700;">v1.29</span>
+            <!-- Portal Interactive Simulator -->
+            <div class="portal-sim-wrapper">
+                <!-- Phone Screen Simulation -->
+                <div class="phone-frame">
+                    <div class="phone-notch"></div>
+                    <div class="portal-content">
+                        <div class="portal-header">
+                            <div class="portal-logo">⚡ TYMAP DUAL-BOOT</div>
+                            <div class="portal-sub">Hệ thống chuyển đổi Hệ điều hành ESP32-C3</div>
+                        </div>
+
+                        <!-- Card 1: Chọn OS -->
+                        <div class="portal-card">
+                            <div class="portal-card-title">⚙️ CHỌN HỆ ĐIỀU HÀNH KHỞI ĐỘNG</div>
+                            <label class="portal-btn-os active" id="simOsAndroid" onclick="selectSimOs('android')">
+                                <div>
+                                    <h4>🤖 Android (TYMAP BLE)</h4>
+                                    <p>Kết nối app Android TYMAP, dẫn đường bản đồ, đồng hồ xe máy (ota_0)</p>
+                                </div>
+                            </label>
+                            <label class="portal-btn-os" id="simOsIos" onclick="selectSimOs('ios')">
+                                <div>
+                                    <h4>🍎 iOS (Sygic BLE HUD)</h4>
+                                    <p>Kết nối trực tiếp app Sygic trên iPhone qua Bluetooth BLE (ota_1)</p>
+                                </div>
+                            </label>
+                            <button class="portal-btn-submit" onclick="submitSimSwitch()">LƯU & KHỞI ĐỘNG LẠI</button>
+                        </div>
+
+                        <!-- Card 2: Nạp OTA -->
+                        <div class="portal-card">
+                            <div class="portal-card-title">📦 NẠP FIRMWARE OTA (.BIN)</div>
+                            <select class="portal-select" id="simOtaPart">
+                                <option value="ota_0">Phân vùng ota_0 (Android TYMAP)</option>
+                                <option value="ota_1">Phân vùng ota_1 (iOS Sygic BLE)</option>
+                                <option value="factory">Phân vùng factory (Web Portal)</option>
+                            </select>
+                            <div class="portal-file-box" onclick="document.getElementById('simOtaInput').click()">
+                                📁 Chọn file firmware .bin (Mô phỏng)
+                            </div>
+                            <input type="file" id="simOtaInput" style="display:none;" onchange="onSimFileSelected()">
+                            <button class="portal-btn-submit" style="background:#f59e0b" onclick="submitSimOta()">TIẾN
+                                HÀNH NẠP FIRMWARE</button>
+                        </div>
+
+                        <!-- Card 3: Hướng Dẫn Sử Dụng -->
+                        <div class="portal-card" style="text-align:center;">
+                            <div class="portal-card-title" style="justify-content:center;">📖 HƯỚNG DẪN SỬ DỤNG</div>
+                            <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Xem sơ đồ đấu nối 2 dây xe
+                                máy, kết nối Android & mở khóa Sygic iOS</p>
+                            <a href="https://tulamdientu.carrd.co/" target="_blank"
+                                style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:12px;background:rgba(0,229,255,0.08);border:1px solid var(--cyan-neon);border-radius:12px;color:var(--cyan-neon);text-decoration:none;font-size:12px;font-weight:700;">
+                                👉 XEM HƯỚNG DẪN TẠI TỰ LÀM ĐIỆN TỬ
+                            </a>
+                        </div>
                     </div>
-                    <div class="metric-label" style="font-size:16px;">Ứng Dụng TYMAP Waze</div>
-                    <div class="metric-desc" id="otaAppChangelog" style="margin-bottom:12px;">
-                        Ép chế độ HUD thuần khi dẫn đường Google Maps và tự về STATUS khi ngừng.
-                    </div>
-                    <div class="font-mono" id="otaAppMeta" style="font-size:11px; color:var(--text-muted); margin-bottom:14px;">
-                        Build #1640995 • 162.6 MB
-                    </div>
-                    <a id="otaAppLink"
-                        href="https://github.com/phamngocty/tymapwebside/releases/download/waze-v1640995/TYMAP_Waze_full.apk"
-                        class="btn btn-android dynamic-apk-link" style="width:100%; justify-content:center;">
-                        ⚡ Tải TYMAP_Waze_full.apk
-                    </a>
                 </div>
 
-                <!-- Card 2: Firmware ESP32-S3 GC9A01 -->
-                <div class="metric-card" style="text-align:left; border-color: rgba(0,240,255,0.35);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                        <span class="badge-pill badge-cyan">MÀN HÌNH TRÒN S3</span>
-                        <span class="font-mono" id="otaS3Ver" style="color:var(--cyan-neon); font-weight:700;">v1.0.20</span>
-                    </div>
-                    <div class="metric-label" style="font-size:16px;">Firmware ESP32-S3 GC9A01</div>
-                    <div class="metric-desc" id="otaS3Changelog" style="margin-bottom:12px;">
-                        Màn hình tròn 1.28" 240×240 IPS • BLE TYMAP-S3 • HUD/MAP/MIX/STATUS.
-                    </div>
-                    <div class="font-mono" id="otaS3Meta" style="font-size:11px; color:var(--text-muted); margin-bottom:14px;">
-                        Dung lượng: 1.06 MB
-                    </div>
-                    <a id="otaS3Link"
-                        href="https://github.com/phamngocty/tymapwebside/releases/download/fw-c3-1.0.19-s3-1.0.20/tymap_s3_gc9a01_v1.0.20.bin"
-                        class="btn btn-secondary" style="width:100%; justify-content:center;">
-                        📦 Tải Firmware S3 (.BIN)
-                    </a>
-                </div>
+                <!-- Explanation & OLED Screen Response -->
+                <div>
+                    <h3 style="font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 12px;">Màn Hình Phản Hồi
+                        Trực Tiếp Trên OLED Xe Máy</h3>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">
+                        Khi bạn thao tác trên Web Portal điện thoại, màn hình OLED của xe sẽ lập tức phản hồi trạng thái
+                        tương ứng:
+                    </p>
 
-                <!-- Card 3: Firmware ESP32-C3 OLED -->
-                <div class="metric-card" style="text-align:left; border-color: rgba(255,170,0,0.35);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                        <span class="badge-pill badge-amber">MÀN HÌNH OLED C3</span>
-                        <span class="font-mono" id="otaC3Ver" style="color:var(--amber-racing); font-weight:700;">v1.0.19</span>
+                    <div class="oled-bezel" style="margin-bottom: 20px;">
+                        <div class="canvas-wrapper">
+                            <canvas id="canvasFactoryOled" width="128" height="64"></canvas>
+                            <div class="canvas-scanlines"></div>
+                        </div>
+                        <div class="oled-caption">PHẢN HỒI THỰC TẾ TRÊN MÀN HÌNH OLED XE MÁY</div>
                     </div>
-                    <div class="metric-label" style="font-size:16px;">Firmware ESP32-C3 OLED</div>
-                    <div class="metric-desc" id="otaC3Changelog" style="margin-bottom:12px;">
-                        Màn hình OLED 0.96" 128×64 • Giao diện 14 màn hình, MIX mini-HUD.
+
+                    <!-- Step activation -->
+                    <div
+                        style="background: var(--bg-surface-elevated); border: 1px solid var(--border-dim); border-radius: var(--radius-md); padding: 18px;">
+                        <h4 style="font-size: 15px; font-weight: 700; color: var(--amber-racing); margin-bottom: 8px;">2
+                            Cách Vào Web Portal Khi Xe Đã Lắp Kín:</h4>
+                        <ul style="font-size: 13px; color: var(--text-secondary); margin-left: 20px; line-height: 1.7;">
+                            <li><strong>Cách 1 (Không tháo dàn nhựa):</strong> Bật chìa khóa xe ➜ Tắt ➜ Bật ➜ Tắt ➜ Bật
+                                (trong vòng 3 giây). ESP32 phát hiện chuỗi khởi động 3 lần sẽ tự động chuyển boot về
+                                <code>factory</code>.
+                            </li>
+                            <li><strong>Cách 2 (Nút bấm):</strong> Nhấn giữ nút <strong>BOOT (GPIO9)</strong> trong 3
+                                giây khi xe đang chạy.</li>
+                            <li><strong>Kết nối Wi-Fi:</strong> Mở điện thoại, bắt Wi-Fi <strong>`TYMAP Factory
+                                    Portal`</strong> (Mật khẩu: <code>12345678</code>), trình duyệt sẽ tự động bật trang
+                                đổi OS.</li>
+                        </ul>
                     </div>
-                    <div class="font-mono" id="otaC3Meta" style="font-size:11px; color:var(--text-muted); margin-bottom:14px;">
-                        Dung lượng: 676 KB
-                    </div>
-                    <a id="otaC3Link"
-                        href="https://github.com/phamngocty/tymapwebside/releases/download/fw-c3-1.0.19-s3-1.0.20/tymap_c3_oled_v1.0.19.bin"
-                        class="btn btn-factory" style="width:100%; justify-content:center;">
-                        📦 Tải Firmware C3 (.BIN)
-                    </a>
                 </div>
             </div>
         </div>
@@ -2188,8 +2337,8 @@
                 <span class="section-tag">COMPETITIVE BENCHMARK</span>
                 <h2 class="section-title">Bảng So Sánh Vượt Trội</h2>
                 <p class="section-subtitle">
-                    Đối chiếu giữa hệ thống <strong>TYMAP Waze HUD</strong> và việc gắn điện thoại trực tiếp lên ghi
-                    đông hoặc dùng đồng hồ HUD thông thường.
+                    Đối chiếu 8 tiêu chí cốt lõi giữa hệ thống TYMAP Dual-Boot ESP32-C3 Pro và các loại đồng hồ rời trôi
+                    nổi trên thị trường.
                 </p>
             </div>
 
@@ -2198,47 +2347,57 @@
                     <thead>
                         <tr>
                             <th>Tiêu Chí Kỹ Thuật</th>
-                            <th>Gắn Điện Thoại / HUD Trôi Nổi ❌</th>
-                            <th>TYMAP Waze HUD (ESP32-S3 / C3) ✔️</th>
+                            <th>Đồng Hồ / HUD Rời Trôi Nổi ❌</th>
+                            <th>TYMAP Dual-Boot ESP32-C3 Pro ✔️</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>Nguồn Dẫn Đường Hỗ Trợ</strong></td>
-                            <td>Chỉ chạy 1 app cố định hoặc phụ thuộc thông báo thô dễ lỗi</td>
-                            <td><strong>Song song Waze &amp; Google Maps:</strong> Waze đầy đủ HUD/MAP/MIX + Google
-                                Maps tự ép HUD thuần &amp; Share link</td>
+                            <td><strong>Tương Thích Smartphone</strong></td>
+                            <td>Chỉ dùng cố định 1 loại (Android hoặc iPhone); đổi máy là phải vứt đồng hồ</td>
+                            <td><strong>Dual-System:</strong> Chạy mượt cả Android (<strong>TYMAP Waze</strong> + Google Maps HUD) và iOS (Sygic BLE HUD)</td>
                         </tr>
                         <tr>
-                            <td><strong>Pin &amp; Độ Bền Điện Thoại</strong></td>
-                            <td>Bật sáng màn hình liên tục ngoài nắng gây quá nhiệt, sụt pin nhanh, hỏng chống rung
-                                camera</td>
-                            <td><strong>Chạy nền khi tắt màn hình:</strong> Điện thoại bỏ túi quần mát mẻ, dữ liệu vẫn
-                                truyền đều qua <code>HudLinkService</code></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Cảnh Báo Tốc Độ &amp; Camera</strong></td>
-                            <td>Nhảy sang màn hình chữ che mất hướng rẽ</td>
-                            <td><strong>Biển Báo &amp; Cảnh Báo Trực Quan:</strong> Tốc độ, giới hạn tốc độ, camera,
-                                vùng cấm vượt hiển thị gọn cùng mũi tên</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Chế Độ Bản Đồ Trực Tiếp</strong></td>
-                            <td>Chỉ có mũi tên đơn giản, không thấy ngã rẽ thực tế</td>
-                            <td><strong>MAP &amp; MIX Mode:</strong> Truyền khung hình bản đồ trực tiếp từ Waze sang màn
-                                hình ESP32</td>
+                            <td><strong>Cảnh Báo Tốc Độ & Camera</strong></td>
+                            <td>Nhảy sang màn hình thông báo chữ, làm mất hoàn toàn bản đồ và mũi tên rẽ</td>
+                            <td><strong>Graphic Overlay P.127:</strong> Vẽ biển báo tròn nhấp nháy góc màn hình, bản đồ
+                                chạy 100%</td>
                         </tr>
                         <tr>
                             <td><strong>Đo Điện Áp Ắc Quy Khi Nổ Máy</strong></td>
-                            <td>Đọc ADC thô, nhảy số loạn xạ do nhiễu đánh lửa xe máy</td>
-                            <td><strong>Lọc 16 Mẫu Trimmed-Mean:</strong> Triệt tiêu xung nhiễu bugi, báo điện áp bình
-                                chính xác</td>
+                            <td>Đọc ADC thô, nhảy số loạn xạ do xung nhiễu 15.000V từ bugi và mobin sườn xe</td>
+                            <td><strong>Lọc 16 Mẫu Trimmed-Mean:</strong> Cắt tỉa ngoại lai, triệt tiêu 100% xung nhiễu
+                                bugi xe</td>
                         </tr>
                         <tr>
-                            <td><strong>Nâng Cấp Phần Mềm (OTA)</strong></td>
-                            <td>Phải tháo mạch ra nạp dây lại từ đầu</td>
-                            <td><strong>OTA Ngay Trong App:</strong> Kiểm tra &amp; cập nhật App + Firmware trực tiếp từ
-                                Cài đặt Mod</td>
+                            <td><strong>Chẩn Đoán Sạc Xả & Mâm Lửa</strong></td>
+                            <td>Chỉ xem được số volt tĩnh vô nghĩa, không biết sạc xe có bị rò điện AC hay không</td>
+                            <td><strong>Oscilloscope 30 FPS:</strong> Dạng sóng thời gian thực, Auto-Timebase 15-50ms
+                                phát hiện hỏng sạc</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Thao Tác Chuyển Đổi OS</strong></td>
+                            <td>Phải tháo dàn áo xe, cắm dây nạp máy tính hoặc gạt switch vật lý</td>
+                            <td><strong>Power-Cycle 3 Lần:</strong> Bật/tắt khóa 3 lần là vào thẳng Web Portal không dây
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nâng Cấp Firmware (OTA)</strong></td>
+                            <td>Không hỗ trợ hoặc phải mang ra tiệm độ xe chạy lại phần mềm</td>
+                            <td><strong>Web Flasher OTA:</strong> Chọn file .bin và nạp ngay trên trình duyệt điện thoại
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hiển Thị Tiếng Việt Có Dấu</strong></td>
+                            <td>Lỗi font "? ? ?" hoặc cắt cụt đuôi chữ tiếng Việt khi cuộn</td>
+                            <td><strong>FontMaker Chuẩn Tiếng Việt:</strong> Tự động cuộn Marquee mượt mà từng pixel
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tiêu Hao Năng Lượng Bình Xe</strong></td>
+                            <td>Dễ làm cạn bình ắc quy sau 2-3 ngày không chạy xe</td>
+                            <td><strong>Ngắt 100% khi tắt khóa xe</strong>, dòng tĩnh Sleep &lt;15µA không gây hao bình
+                            </td>
                         </tr>
                     </tbody>
                 </table>
@@ -2246,27 +2405,29 @@
         </div>
     </section>
 
-    <!-- ==================== KHỐI 5: HƯỚNG DẪN LẮP ĐẶT 2 DÂY SAU KHÓA ==================== -->
+    <!-- ==================== KHỐI 5: HƯỚNG DẪN LẮP ĐẶT & SƠ ĐỒ KỸ THUẬT ==================== -->
     <section id="chap-wiring">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">WIRING &amp; INSTALLATION</span>
+                <span class="section-tag">WIRING & INSTALLATION</span>
                 <h2 class="section-title">Sơ Đồ Đấu Nối 2 Dây Chuẩn Xe Máy</h2>
                 <p class="section-subtitle">
-                    Bộ sản phẩm thương mại thiết kế tối giản Plug &amp; Play: <strong>Chỉ với 2 dây nguồn Đỏ (+) &amp;
-                        Đen (-) 12V</strong>.
-                    Nguồn dương sau khóa được trích trực tiếp từ <strong>công tắc phanh trước</strong> ngay trên cùm
-                    tay lái — Lắp đặt nhanh 5 phút, không cần mổ ổ khóa hay rã dàn áo xe!
+                    Bộ sản phẩm thương mại thiết kế tối giản Plug & Play: <strong>Chỉ với 2 dây nguồn Đỏ (+) & Đen (-)
+                        12V</strong>.
+                    Nguồn dương sau khóa được trích trực tiếp từ <strong>công tắc phanh trước (công tắc thắng đĩa /
+                        thắng tay)</strong> ngay trên cùm tay lái — Lắp đặt nhanh 5 phút, không cần mổ ổ khóa hay rã dàn
+                    áo xe!
                 </p>
             </div>
 
+            <!-- Grid 2 Cột: Đấu Dây Ngoài Thực Tế vs Mạch Tích Hợp Bên Trong -->
             <div class="wiring-grid">
                 <!-- Cột 1: Sơ đồ 2 dây bộ thương mại thực tế -->
                 <div class="wiring-box"
                     style="border: 1px solid rgba(255, 107, 139, 0.3); background: linear-gradient(180deg, rgba(255, 107, 139, 0.04) 0%, rgba(15, 23, 42, 0.8) 100%);">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                         <h3 style="font-size: 16px; font-weight: 700; color: #fff;">🔌 Quy Chuẩn 2 Dây Bộ Thương Mại
-                            (Plug &amp; Play)</h3>
+                            (Plug & Play)</h3>
                         <span class="badge-pill"
                             style="background:rgba(255,107,139,0.2); color:#ff6b8b; font-size:10px;">TIÊU CHUẨN XE
                             MÁY</span>
@@ -2296,6 +2457,7 @@
                         </tbody>
                     </table>
 
+                    <!-- Hướng dẫn nhận biết màu dây theo hãng xe -->
                     <div
                         style="margin-top: 16px; padding: 12px; background: rgba(0,0,0,0.3); border-radius: 8px; font-size: 12px; border-left: 3px solid #ff6b8b;">
                         <strong style="color:#fff; font-size:13px;">🏍️ Bảng Tra Màu Dây Sau Khóa Tại Công Tắc Phanh
@@ -2307,48 +2469,48 @@
                             <li><strong>Xe YAMAHA</strong> (Exciter, NVX, Sirius, Grande, Jupiter...): Dây
                                 <strong>Nâu</strong> là nguồn dương sau khóa. (Dây Đen là Mass).
                             </li>
-                            <li><strong>Mẹo nhận biết chuẩn:</strong> Công tắc phanh trước có 2 chân giắc. Bật khóa xe
-                                (không bóp phanh), chân nào <strong>có điện 12V</strong> thì nối dây Đỏ vào đó.</li>
+                            <li><strong>Mẹo nhận biết 100% chuẩn:</strong> Công tắc phanh trước có 2 chân giắc. Bật khóa
+                                xe (không bóp phanh), dùng bút thử điện hoặc đồng hồ đo: Chân nào <strong>có điện
+                                    12V</strong> thì nối dây Đỏ vào đó! (Chân còn lại chỉ có điện khi bóp thắng dẫn về
+                                đèn hậu).</li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Cột 2: Bảo vệ phần cứng đúc kín (không GPIO pinout) -->
+                <!-- Cột 2: Kiến trúc phần cứng tích hợp bên trong -->
                 <div class="wiring-box">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                        <h3 style="font-size: 16px; font-weight: 700; color: #fff;">⚙️ Thiết Kế Đóng Gói Hoàn Thiện
+                        <h3 style="font-size: 16px; font-weight: 700; color: #fff;">⚙️ Mạch Tích Hợp Kín Bên Trong Hộp
                             (All-In-One)</h3>
                         <span class="badge-pill badge-android" style="font-size:10px;">AN TOÀN TUYỆT ĐỐI</span>
                     </div>
                     <p style="font-size:12px; color:var(--text-secondary); margin-bottom:12px;">
-                        Toàn bộ mạch nguồn, cảm biến áp bình và màn hình hiển thị đã được hoàn thiện kín chống ẩm bên
-                        trong cụm đồng hồ, người dùng chỉ cần cấp nguồn 2 dây là chạy ngay:
+                        Khách hàng không cần phải hàn trở hay đấu mạch rườm rà. Tất cả các khối sau đã được đúc kín
+                        chống nước chuẩn IP67 bên trong thiết bị:
                     </p>
 
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
                         <div
                             style="background:var(--bg-surface-elevated); padding:10px; border-radius:8px; font-size:12px;">
-                            <strong style="color:var(--cyan-neon)">1. Mạch Hạ Áp Công Nghiệp</strong>
-                            <p style="color:var(--text-secondary); font-size:11px; margin-top:2px;">Ổn định nguồn 12V xe
-                                máy xuống 5V/3.3V, chống sốc xung điện cuộn phát.</p>
+                            <strong style="color:var(--cyan-neon)">1. Mạch Buck 12V ➜ 5V/3.3V</strong>
+                            <p style="color:var(--text-secondary); font-size:11px; margin-top:2px;">Hạ áp công nghiệp
+                                chịu dòng xả nạp xe máy, chống xung điện cuộn phát.</p>
                         </div>
                         <div
                             style="background:var(--bg-surface-elevated); padding:10px; border-radius:8px; font-size:12px;">
-                            <strong style="color:var(--android-color)">2. Đo Điện Áp Bình Thông Minh</strong>
-                            <p style="color:var(--text-secondary); font-size:11px; margin-top:2px;">Theo dõi điện áp
-                                bình ắc quy thời gian thực ngay trên màn hình STATUS.</p>
+                            <strong style="color:var(--android-color)">2. Cảm Biến Điện Áp Ắc Quy</strong>
+                            <p style="color:var(--text-secondary); font-size:11px; margin-top:2px;">Đo liên tục điện áp bình xe máy 9V–16V chống nhiễu bugi.</p>
                         </div>
                         <div
                             style="background:var(--bg-surface-elevated); padding:10px; border-radius:8px; font-size:12px;">
-                            <strong style="color:#60a5fa">3. Màn Hình Sắc Nét</strong>
-                            <p style="color:var(--text-secondary); font-size:11px; margin-top:2px;">Tùy chọn màn tròn
-                                IPS 240×240 (ESP32-S3) hoặc OLED 128×64 (ESP32-C3).</p>
+                            <strong style="color:#60a5fa)">3. Màn Hình Tròn / OLED Sắc Nét</strong>
+                            <p style="color:var(--text-secondary); font-size:11px; margin-top:2px;">Hỗ trợ cả màn hình tròn ESP32-S3 (240×240) và OLED ESP32-C3 (128×64).</p>
                         </div>
                         <div
                             style="background:var(--bg-surface-elevated); padding:10px; border-radius:8px; font-size:12px;">
-                            <strong style="color:#fbbf24">4. Nút Chỉnh MODE / ZOOM</strong>
-                            <p style="color:var(--text-secondary); font-size:11px; margin-top:2px;">Chuyển nhanh chế độ
-                                HUD / MAP / MIX / STATUS hoặc thu phóng trực tiếp.</p>
+                            <strong style="color:#fbbf24)">4. Phím MODE / ZOOM Tích Hợp</strong>
+                            <p style="color:var(--text-secondary); font-size:11px; margin-top:2px;">Nút nhấn đa năng
+                                chuyển đổi chế độ Web Portal khẩn cấp hoặc Reset FW.</p>
                         </div>
                     </div>
 
@@ -2357,14 +2519,14 @@
                         <div>
                             <h5 style="font-size: 13px; font-weight: 700; color: #ff6b8b; margin-bottom: 2px;">CẦU CHÌ
                                 BẢO VỆ TỰ PHỤC HỒI</h5>
-                            <p style="font-size: 11px; color: #f1f5f9;">Đường dây Đỏ dương đã tích hợp cầu chì bảo vệ quá
-                                áp/chạm chập, an toàn tuyệt đối cho hệ thống điện zin của xe.</p>
+                            <p style="font-size: 11px; color: #f1f5f9;">Đường dây Đỏ dương đã tích hợp cầu chì tự ngắt
+                                khi quá áp hoặc chạm chập, đảm bảo an toàn tuyệt đối cho hệ thống điện din của xe.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Quy trình 3 bước lắp đặt nhanh -->
+            <!-- Quy trình 3 bước lắp đặt nhanh tại cùm tay lái -->
             <div style="margin-top: 30px;">
                 <h3 style="font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 16px; text-align:center;">
                     🚀 3 Bước Lắp Đặt 5 Phút Tại Cùm Tay Lái (Không Cần Tháo Dàn Áo)
@@ -2375,37 +2537,37 @@
                         <div>
                             <h4 style="font-size: 15px; font-weight: 700; color: #fff;">Mở Cùm Phanh Trước</h4>
                             <p style="font-size: 12px; color: var(--text-secondary); margin-top:4px;">
-                                Tháo nhẹ ốp đầu đèn hoặc lật mặt dưới cùm thắng đĩa tay phải để thấy giắc 2 chấu công
-                                tắc ngắt phanh.
+                                Tháo nhẹ ốp đầu đèn hoặc lật mặt dưới cùm thắng đĩa tay phải, bạn sẽ thấy giắc 2 chấu
+                                cắm vào công tắc ngắt phanh xe máy.
                             </p>
                         </div>
                     </div>
                     <div class="step-item" style="margin-bottom:0; background:var(--bg-surface);">
                         <div class="step-num" style="background:#ff6b8b; color:#fff;">02</div>
                         <div>
-                            <h4 style="font-size: 15px; font-weight: 700; color: #fff;">Đo &amp; Trích Dây Đỏ (+) Sau
-                                Khóa</h4>
+                            <h4 style="font-size: 15px; font-weight: 700; color: #fff;">Đo & Trích Dây Đỏ (+) Sau Khóa
+                            </h4>
                             <p style="font-size: 12px; color: var(--text-secondary); margin-top:4px;">
-                                Bật chìa khóa xe (không bóp phanh), trích dây Đỏ vào dây có điện 12V (Honda: Đen;
-                                Yamaha: Nâu).
+                                Bật chìa khóa xe (chưa bóp phanh), dùng bút thử điện kiểm tra dây nào có điện 12V thì
+                                trích dây Đỏ vào đó (Honda: dây Đen; Yamaha: dây Nâu).
                             </p>
                         </div>
                     </div>
                     <div class="step-item" style="margin-bottom:0; background:var(--bg-surface);">
                         <div class="step-num" style="background:#ff6b8b; color:#fff;">03</div>
                         <div>
-                            <h4 style="font-size: 15px; font-weight: 700; color: #fff;">Bắt Mass Đen (-) &amp; Khởi Động
+                            <h4 style="font-size: 15px; font-weight: 700; color: #fff;">Bắt Mass Đen (-) & Khởi Động
                             </h4>
                             <p style="font-size: 12px; color: var(--text-secondary); margin-top:4px;">
-                                Siết chặt dây Đen vào ốc sườn kim loại hoặc dây Mass đầu đèn. Bật khóa xe là màn hình
-                                khởi động ngay!
+                                Siết chặt dây Đen vào ốc sườn kim loại hoặc dây Mass đầu đèn. Bật chìa khóa xe, màn hình
+                                OLED sẽ sáng đèn chào mừng ngay lập tức!
                             </p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Video Hướng Dẫn Đấu Dây -->
+            <!-- Video Hướng Dẫn Thao Tác Đấu Nối Dây Thực Tế -->
             <div class="video-guide-section" style="margin-top:35px; border-color:rgba(255,107,139,0.3);">
                 <div class="video-header-row">
                     <div>
@@ -2420,11 +2582,34 @@
                 </div>
 
                 <div class="video-wrapper-16-9">
+                    <!-- ========================================================================= -->
+                    <!-- [CHỖ DÁN LINK VIDEO ĐẤU DÂY XE MÁY]:                                       -->
+                    <!-- 1. Nếu dùng YouTube: Thay mã video vào src="https://www.youtube.com/embed/VIDEO_ID" -->
+                    <!-- 2. Nếu dùng file MP4: Điền link file MP4 hoặc video trực tiếp             -->
+                    <!-- ========================================================================= -->
                     <iframe id="videoPlayerWiring" src="https://www.youtube.com/embed/78IXp5Rs6Qc"
                         title="Video hướng dẫn đấu nối 2 dây nguồn xe máy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
                     </iframe>
+
+                    <!-- Khung Placeholder ẩn khi đã có video -->
+                    <div class="video-placeholder-overlay" id="videoPlaceholderWiring" style="display:none;">
+                        <div class="play-btn-pulse play-wiring"
+                            onclick="alert('Vui lòng mở file docs/index.html và dán link video vào thẻ iframe có id=videoPlayerWiring!')">
+                            ▶
+                        </div>
+                        <h4 style="font-size:16px; font-weight:700; margin-bottom:6px; color:#fff;">VIDEO HƯỚNG DẪN ĐẤU
+                            DÂY XE MÁY (CÔNG TẮC PHANH TRƯỚC)</h4>
+                        <p style="font-size:12px; color:#94a3b8; max-width:460px;">
+                            Video quay cận cảnh cách tháo ốp cùm phanh, đo điện áp sau khóa bằng đồng hồ vạn năng và kẹp
+                            giắc 2 dây Đỏ/Đen chuẩn Plug & Play.
+                        </p>
+                        <div class="video-link-hint">
+                            📌 [CHỖ DÁN LINK VIDEO]: Mở file docs/index.html ➜ Tìm dòng
+                            <code>id="videoPlayerWiring" src="..."</code> để dán link YouTube / MP4
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2434,73 +2619,70 @@
     <section id="chap-specs">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">SPECIFICATIONS &amp; FAQ</span>
-                <h2 class="section-title">Thông Số Kỹ Thuật &amp; Giải Đáp Thắc Mắc</h2>
+                <span class="section-tag">SPECIFICATIONS & FAQ</span>
+                <h2 class="section-title">Thông Số Kỹ Thuật & Giải Đáp Thắc Mắc</h2>
             </div>
 
             <div class="specs-grid">
                 <div class="spec-item">
-                    <div class="spec-label">Phiên Bản Màn Hình</div>
-                    <div class="spec-val">ESP32-S3 GC9A01 (240×240) / ESP32-C3 OLED (128×64)</div>
+                    <div class="spec-label">Vi Xử Lý</div>
+                    <div class="spec-val">ESP32-S3 (240MHz) &amp; ESP32-C3 (160MHz)</div>
                 </div>
                 <div class="spec-item">
-                    <div class="spec-label">Giao Thức Truyền Dữ Liệu</div>
-                    <div class="spec-val">HLP/1 JSON • BLE GATT &amp; Classic SPP</div>
+                    <div class="spec-label">Bộ Nhớ Flash & RAM</div>
+                    <div class="spec-val">4MB Flash • 400KB SRAM</div>
                 </div>
                 <div class="spec-item">
-                    <div class="spec-label">4 Chế Độ Hiển Thị</div>
-                    <div class="spec-val">HUD (0) • MAP (1) • MIX (2) • STATUS (3)</div>
+                    <div class="spec-label">Màn Hình</div>
+                    <div class="spec-val">Tròn GC9A01 240×240 &amp; OLED 128×64</div>
                 </div>
                 <div class="spec-item">
-                    <div class="spec-label">Tích Hợp Google Maps</div>
-                    <div class="spec-val">Share Link maps.app.goo.gl &amp; HUD Thuần</div>
+                    <div class="spec-label">Kết Nối Không Dây</div>
+                    <div class="spec-val">Bluetooth 5.0 LE & Wi-Fi AP</div>
                 </div>
                 <div class="spec-item">
                     <div class="spec-label">Dải Đo Bình Xe</div>
                     <div class="spec-val">9.0V - 16.0V DC (±0.05V)</div>
                 </div>
                 <div class="spec-item">
-                    <div class="spec-label">Cập Nhật Phần Mềm</div>
-                    <div class="spec-val">OTA App &amp; Firmware Tự Động Trong Mod</div>
+                    <div class="spec-label">Lọc Chống Nhiễu</div>
+                    <div class="spec-val">Trimmed-Mean 16 Mẫu / 25ms</div>
                 </div>
             </div>
 
+            <!-- FAQ -->
             <div class="faq-card" style="margin-top: 30px;">
                 <details open>
-                    <summary>Làm sao để kết nối TYMAP Waze với màn hình ESP32?</summary>
+                    <summary>Làm sao để kết nối với app Sygic trên iPhone?</summary>
                     <div class="faq-body">
-                        1. Cấp nguồn cho màn hình ESP32 (màn hình hiển thị chế độ chờ STATUS và phát Bluetooth <code>TYMAP-S3</code>).<br>
-                        2. Mở ứng dụng <strong>TYMAP Waze</strong> ➜ vào <strong>Cài đặt Mod ➜ Thiết bị ➜ HUD Link</strong>.<br>
-                        3. Chọn <strong>BLE GATT</strong> ➜ chọn thiết bị <code>TYMAP-S3</code> ➜ bật công tắc <strong>HUD Link</strong>. Từ các lần sau app sẽ tự động kết nối lại.
+                        1. Dùng Web Portal chuyển thiết bị sang chế độ <strong>iOS (Sygic BLE)</strong>.<br>
+                        2. Mở ứng dụng <strong>Sygic GPS Navigation & Maps</strong> trên iPhone.<br>
+                        3. Vào <strong>Menu</strong> ➜ <strong>Cài đặt (Settings)</strong> ➜ <strong>Thông tin
+                            (Info)</strong> ➜ <strong>Giới thiệu (About)</strong>.<br>
+                        4. <strong>Chạm nhanh 3 lần</strong> vào bất kỳ dòng chữ nào trên màn hình Giới thiệu để mở menu
+                        ẩn.<br>
+                        5. Bấm vào dòng <strong>"About"</strong> mới xuất hiện ở trên cùng ➜ Chọn <strong>BLE
+                            HUD</strong> ➜ Nhấn <strong>Start</strong>. Mũi tên rẽ sẽ tự động truyền sang màn hình OLED!
                     </div>
                 </details>
             </div>
 
             <div class="faq-card">
                 <details>
-                    <summary>Tại sao dẫn đường Google Maps mà ESP32 không hiện mũi tên?</summary>
+                    <summary>Làm sao để kết nối với điện thoại Android?</summary>
                     <div class="faq-body">
-                        Hãy kiểm tra xem bạn đã bật quyền <strong>Truy cập thông báo (Notification Access)</strong> cho ứng dụng <strong>TYMAP Waze</strong> trong Cài đặt Android chưa, đồng thời bật công tắc <strong>HUD Link</strong> và đặt Pin cho app ở mức <strong>Không hạn chế</strong>.
-                    </div>
-                </details>
-            </div>
-
-            <div class="faq-card">
-                <details>
-                    <summary>Dẫn đường Google Maps có bị mở chế độ MAP không?</summary>
-                    <div class="faq-body">
-                        Không. Từ phiên bản <strong>TYMAP Waze v1.29</strong>, khi nhận dữ liệu dẫn đường từ Google Maps, hệ thống sẽ tự khóa ở <strong>chế độ HUD thuần (HUD_MODE)</strong> (không mở MAP/MIX) và tự động quay về màn hình chờ <strong>STATUS</strong> ngay khi bạn tắt dẫn đường.
+                        Cài đặt ứng dụng <strong>TYMAP Waze</strong> (<code>TYMAP_Waze_full.apk</code>), bật Bluetooth &amp; cấp quyền Truy cập thông báo. Vào <strong>Cài đặt Mod ➜ Thiết bị ➜ HUD Link</strong> chọn thiết bị BLE để kết nối. Dẫn đường bằng Waze (HUD/MAP/MIX) hoặc Google Maps (tự ép HUD thuần &amp; tự về STATUS khi tắt).
                     </div>
                 </details>
             </div>
 
             <!-- CTA -->
             <div class="cta-box" style="margin-top: 40px;">
-                <h2 style="font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 12px;">Trải Nghiệm Ngay Hệ
-                    Thống TYMAP Waze HUD</h2>
-                <p style="font-size: 15px; color: var(--text-secondary); max-width: 620px; margin: 0 auto 24px;">
-                    Hỗ trợ trọn gói Waze + Google Maps, màn hình chống ẩm, lắp đặt 2 dây sau khóa 5 phút và cập nhật
-                    App / Firmware OTA lâu dài.
+                <h2 style="font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 12px;">Sở Hữu Ngay Bộ TYMAP
+                    Pro Dual-Boot ESP32-C3</h2>
+                <p style="font-size: 15px; color: var(--text-secondary); max-width: 600px; margin: 0 auto 24px;">
+                    Bộ kit nạp sẵn firmware 4MB Flash trọn gói, màn hình OLED chống ẩm, hỗ trợ kỹ thuật trọn đời và cập
+                    nhật firmware qua Web OTA.
                 </p>
                 <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
                     <div
@@ -2517,11 +2699,8 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p><strong>TYMAP WAZE • HUD DẪN ĐƯỜNG &amp; TELEMETRY XE MÁY</strong></p>
-            <p>Kho phát hành OTA: <a href="https://github.com/phamngocty/tymapwebside"
-                    style="color:var(--cyan-neon); text-decoration:none;">github.com/phamngocty/tymapwebside</a> •
-                <a href="classic.html" style="color:var(--text-secondary); text-decoration:none;">Xem bản TYMAP Pro
-                    Classic</a></p>
+            <p><strong>TYMAP AUTOMOTIVE ELECTRONICS & HUD SYSTEMS</strong></p>
+            <p>Bản quyền thuộc về Dự Án TYMAP Dual-Boot ESP32-C3 • Nền tảng Firmware Mở Cho Biker Việt</p>
         </div>
     </footer>
 
@@ -2538,6 +2717,7 @@
             ctx.lineWidth = 1;
         }
 
+        // Biển Báo Tròn P.127
         function drawSpeedBadge(ctx, cx, cy, radius, speedVal, isBlink) {
             if (isBlink) {
                 ctx.fillStyle = C_ON;
@@ -2564,23 +2744,24 @@
             }
         }
 
+        // Vector Rẽ Android
         function drawAndroidTurn(ctx, dir, ox, oy) {
             ctx.save();
             ctx.translate(ox, oy);
             ctx.fillStyle = C_ON;
-            if (dir === 2 || dir === 3) {
+            if (dir === 2 || dir === 3) { // Left
                 ctx.fillRect(24, 14, 5, 24);
                 ctx.fillRect(8, 14, 18, 5);
                 ctx.beginPath();
                 ctx.moveTo(2, 16); ctx.lineTo(14, 6); ctx.lineTo(14, 26);
                 ctx.closePath(); ctx.fill();
-            } else if (dir === 5 || dir === 6) {
+            } else if (dir === 5 || dir === 6) { // Right
                 ctx.fillRect(12, 14, 5, 24);
                 ctx.fillRect(14, 14, 18, 5);
                 ctx.beginPath();
                 ctx.moveTo(38, 16); ctx.lineTo(26, 6); ctx.lineTo(26, 26);
                 ctx.closePath(); ctx.fill();
-            } else {
+            } else { // Straight
                 ctx.fillRect(18, 16, 5, 22);
                 ctx.beginPath();
                 ctx.moveTo(20, 4); ctx.lineTo(8, 18); ctx.lineTo(32, 18);
@@ -2589,280 +2770,426 @@
             ctx.restore();
         }
 
+        // Vector Rẽ iOS Sygic
         function drawSygicTurn(ctx, cx, cy, dir) {
             ctx.save();
             ctx.fillStyle = C_ON;
             ctx.strokeStyle = C_ON;
-            if (dir === 8) {
+            if (dir === 8) { // Left
                 ctx.fillRect(cx - 2, cy + 6, 8, 16);
-                ctx.fillRect(cx - 14, cy + 2, 18, 6);
+                ctx.fillRect(cx - 16, cy - 2, 22, 8);
                 ctx.beginPath();
-                ctx.moveTo(cx - 22, cy + 5); ctx.lineTo(cx - 10, cy - 6); ctx.lineTo(cx - 10, cy + 16);
+                ctx.moveTo(cx - 24, cy + 2); ctx.lineTo(cx - 12, cy - 9); ctx.lineTo(cx - 12, cy + 13);
                 ctx.closePath(); ctx.fill();
-            } else if (dir === 10) {
+            } else if (dir === 10) { // Right
                 ctx.fillRect(cx - 6, cy + 6, 8, 16);
-                ctx.fillRect(cx - 4, cy + 2, 18, 6);
+                ctx.fillRect(cx - 6, cy - 2, 22, 8);
                 ctx.beginPath();
-                ctx.moveTo(cx + 22, cy + 5); ctx.lineTo(cx + 10, cy - 6); ctx.lineTo(cx + 10, cy + 16);
+                ctx.moveTo(cx + 24, cy + 2); ctx.lineTo(cx + 12, cy - 9); ctx.lineTo(cx + 12, cy + 13);
                 ctx.closePath(); ctx.fill();
-            } else if (dir === 12) {
-                ctx.lineWidth = 3;
+            } else if (dir === 14) { // U-turn
                 ctx.beginPath();
-                ctx.arc(cx, cy + 6, 12, 0, Math.PI * 2);
+                ctx.arc(cx, cy - 4, 12, Math.PI, 0, false);
                 ctx.stroke();
-                ctx.fillRect(cx + 10, cy + 2, 12, 4);
-            } else {
-                ctx.fillRect(cx - 3, cy + 2, 6, 20);
+                ctx.fillRect(cx + 6, cy - 4, 6, 22);
+                ctx.fillRect(cx - 12, cy - 4, 6, 14);
                 ctx.beginPath();
-                ctx.moveTo(cx, cy - 12); ctx.lineTo(cx - 12, cy + 4); ctx.lineTo(cx + 12, cy + 4);
+                ctx.moveTo(cx - 9, cy + 18); ctx.lineTo(cx - 18, cy + 8); ctx.lineTo(cx, cy + 8);
+                ctx.closePath(); ctx.fill();
+            } else { // Straight
+                ctx.fillRect(cx - 4, cy - 4, 8, 26);
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - 20); ctx.lineTo(cx - 15, cy - 4); ctx.lineTo(cx + 15, cy - 4);
                 ctx.closePath(); ctx.fill();
             }
             ctx.restore();
         }
 
-        function exportOledImage(canvasId, fileName) {
-            const src = document.getElementById(canvasId);
-            const scale = 6;
-            const temp = document.createElement('canvas');
-            temp.width = 128 * scale;
-            temp.height = 64 * scale;
-            const tctx = temp.getContext('2d');
-            tctx.imageSmoothingEnabled = false;
-            tctx.drawImage(src, 0, 0, temp.width, temp.height);
-            const link = document.createElement('a');
-            link.download = `${fileName}.png`;
-            link.href = temp.toDataURL('image/png');
-            link.click();
-        }
-
+        // ---------------- 1. LOGIC ANDROID ----------------
         let andMode = 'STATUS';
         let andSub = 0;
+        let andWarn = true;
         let andSpeed = 68;
         let andLimit = 60;
-        let andWarnOn = true;
         let andBlink = false;
         let oscOffset = 0;
 
-        const andSubMap = {
-            'STATUS': ['0: Đồng Hồ', '1: Điện Áp Xe', '2: Sóng Sạc'],
-            'HUD': ['0: Waze Chuẩn', '1: Tối Giản', '2: Cảnh Báo Cam'],
-            'MAP': ['0: Bản Đồ Sáng', '1: Bản Đồ Tối'],
-            'MIX': ['0: Bản Đồ + Mini HUD', '1: Bản Đồ + Biển Báo']
-        };
+        function renderAndroidCanvas(ctx, mode, sub, warn, limit, speed, blink) {
+            clearCtx(ctx);
+            if (mode === 'STATUS') {
+                if (sub === 0) { // S1 Clock
+                    ctx.font = '8px "Outfit", sans-serif';
+                    ctx.fillText('31/08', 12, 8);
+                    ctx.textAlign = 'right'; ctx.fillText('31°C', 124, 8);
+                    ctx.fillRect(0, 12, 128, 1);
+                    ctx.font = 'bold 24px "JetBrains Mono", monospace';
+                    ctx.textAlign = 'center'; ctx.fillText('15:09', 64, 38);
+                    ctx.font = '8px "JetBrains Mono", monospace';
+                    ctx.textAlign = 'left'; ctx.fillText('XE: 12.6V', 4, 58);
+                    ctx.textAlign = 'right'; ctx.fillText('DT: 95%', 124, 58);
+                    if (warn) drawSpeedBadge(ctx, 104, 20, 10, limit, blink);
+                } else if (sub === 1) { // S2 Speed
+                    ctx.font = '8px "Outfit", sans-serif';
+                    ctx.fillText('15:09  •  12.6V', 4, 8);
+                    ctx.fillRect(0, 12, 128, 1);
+                    ctx.font = 'bold 26px "JetBrains Mono", monospace';
+                    ctx.fillText(`${speed}`, 14, 42);
+                    ctx.font = 'bold 10px "Outfit", sans-serif'; ctx.fillText('KM/H', 62, 38);
+                    if (warn) drawSpeedBadge(ctx, 104, 22, 10, limit, blink);
+                    ctx.strokeRect(0, 52, 128, 10);
+                    ctx.fillRect(0, 52, Math.min(128, (speed / 110) * 128), 10);
+                } else if (sub === 2) { // S3 Volt
+                    ctx.font = '8px "Outfit", sans-serif'; ctx.fillText('15:09  •  DT: 95%', 4, 8);
+                    ctx.fillRect(0, 12, 128, 1);
+                    ctx.font = 'bold 24px "JetBrains Mono", monospace';
+                    ctx.textAlign = 'center'; ctx.fillText('12.6', 54, 40);
+                    ctx.font = 'bold 11px "Outfit", sans-serif'; ctx.fillText('VOLT', 92, 38);
+                    if (warn) drawSpeedBadge(ctx, 108, 18, 9, limit, blink);
+                    ctx.strokeRect(0, 52, 128, 9); ctx.fillRect(0, 54, 85, 5);
+                } else { // S5 Oscilloscope
+                    ctx.font = '8px "JetBrains Mono", monospace';
+                    ctx.fillText('15:09  31/08', 2, 8);
+                    ctx.textAlign = 'right'; ctx.fillText('31°C', 126, 8);
+                    ctx.fillRect(0, 12, 128, 1);
+                    ctx.textAlign = 'left';
+                    ctx.font = 'bold 11px "JetBrains Mono", monospace'; ctx.fillText('12.6V', 2, 26);
+                    ctx.font = '7px "JetBrains Mono", monospace'; ctx.fillText('L:12.4 H:14.2', 2, 38);
+                    ctx.fillText('25ms/D', 2, 48);
+                    ctx.strokeRect(46, 14, 80, 48);
+                    ctx.beginPath();
+                    for (let i = 0; i < 78; i++) {
+                        const py = 38 + Math.sin((i + oscOffset) * 0.25) * 9;
+                        if (i === 0) ctx.moveTo(47 + i, py); else ctx.lineTo(47 + i, py);
+                    }
+                    ctx.stroke();
+                    if (warn) drawSpeedBadge(ctx, 36, 50, 8, limit, blink);
+                }
+            } else if (mode === 'HUD') {
+                if (sub === 0) { // H1 Classic
+                    drawAndroidTurn(ctx, 2, 0, 0);
+                    ctx.font = 'bold 10px "Outfit", sans-serif';
+                    ctx.textAlign = 'left'; ctx.fillText('Nguyễn Văn Cừ', 50, 14);
+                    ctx.font = '8px "Outfit", sans-serif'; ctx.fillText('Chuẩn bị rẽ trái', 50, 26);
+                    ctx.font = 'bold 14px "JetBrains Mono", monospace'; ctx.fillText('150 M', 4, 58);
+                    if (warn) {
+                        drawSpeedBadge(ctx, 80, 50, 9, limit, blink);
+                        ctx.font = 'bold 12px "JetBrains Mono", monospace'; ctx.textAlign = 'right'; ctx.fillText(`${speed}`, 124, 54);
+                    } else {
+                        ctx.font = 'bold 12px "JetBrains Mono", monospace'; ctx.textAlign = 'right'; ctx.fillText(`${speed} km/h`, 124, 54);
+                    }
+                } else { // H2 Split
+                    if (warn) {
+                        drawSpeedBadge(ctx, 27, 14, 9, limit, blink);
+                        ctx.font = 'bold 18px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText(`${speed}`, 27, 38);
+                    } else {
+                        ctx.font = 'bold 22px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText(`${speed}`, 27, 34);
+                    }
+                    ctx.fillRect(54, 0, 1, 64);
+                    drawAndroidTurn(ctx, 2, 54, 0);
+                    ctx.font = 'bold 12px "JetBrains Mono", monospace'; ctx.textAlign = 'left'; ctx.fillText('150 M', 94, 18);
+                    ctx.font = 'bold 9px "Outfit", sans-serif'; ctx.fillText('Nguyễn Văn Cừ', 58, 48);
+                }
+            } else { // MAP Mode 1BPP
+                ctx.font = 'bold 9px "Outfit", sans-serif';
+                ctx.textAlign = 'left'; ctx.fillText('BẢN ĐỒ BITMAP 1BPP', 6, 12);
+                ctx.beginPath();
+                ctx.moveTo(10, 50); ctx.lineTo(40, 45); ctx.lineTo(70, 25); ctx.lineTo(110, 20);
+                ctx.lineWidth = 3; ctx.stroke(); ctx.lineWidth = 1;
+                ctx.fillRect(66, 21, 8, 8); // Waypoint
+                if (warn) drawSpeedBadge(ctx, 106, 44, 9, limit, blink);
+            }
+        }
 
-        function updateAndroidSubUI() {
-            const group = document.getElementById('androidSubBtns');
-            const list = andSubMap[andMode] || [];
-            group.innerHTML = '';
-            list.forEach((label, idx) => {
-                const btn = document.createElement('button');
-                btn.className = 'btn-choice' + (idx === andSub ? ' active' : '');
-                btn.innerText = label;
-                btn.onclick = () => {
-                    andSub = idx;
-                    updateAndroidSubUI();
-                    renderAndroidStudio();
-                };
-                group.appendChild(btn);
-            });
+        function renderAndroidStudio() {
+            const c = document.getElementById('canvasAndroid');
+            if (c) renderAndroidCanvas(c.getContext('2d'), andMode, andSub, andWarn, andLimit, andSpeed, andBlink);
         }
 
         function setAndroidMode(mode) {
             andMode = mode;
             andSub = 0;
-            const btns = document.querySelectorAll('#chap-android .btn-grid-4 .btn-choice');
-            btns.forEach(b => b.classList.toggle('active', b.innerText.startsWith(mode)));
+            document.querySelectorAll('#chap-android .btn-grid-3 .btn-choice').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('onclick').includes(`'${mode}'`));
+            });
             updateAndroidSubUI();
             renderAndroidStudio();
         }
 
-        function toggleAndroidWarn() {
-            andWarnOn = document.getElementById('andWarnToggle').checked;
-            renderAndroidStudio();
-        }
-
-        function onAndroidSpeedChange(val) {
-            andSpeed = parseInt(val);
-            document.getElementById('andSpeedTxt').innerText = `${andSpeed} km/h`;
-            renderAndroidStudio();
-        }
-
-        function setAndroidLimit(val) {
-            andLimit = val;
-            document.getElementById('andLimitTxt').innerText = `${andLimit} km/h`;
-            const btns = document.querySelectorAll('#chap-android .ctrl-block:nth-child(3) .btn-grid-4 .btn-choice');
-            btns.forEach(b => b.classList.toggle('active', parseInt(b.innerText) === val));
-            renderAndroidStudio();
-        }
-
-        function drawAndroidScreen(ctx, mode, sub, spd, lim, showWarn, blink) {
-            clearCtx(ctx);
-            ctx.font = '8px "JetBrains Mono", monospace';
-            ctx.textAlign = 'left';
-            ctx.textBaseline = 'top';
-            ctx.fillText('BLE: TYMAP-S3', 2, 2);
-            ctx.textAlign = 'right';
-            ctx.fillText('12.8V', 125, 2);
-            ctx.fillRect(0, 11, 128, 1);
-
-            if (mode === 'STATUS') {
-                if (sub === 0) {
-                    ctx.font = 'bold 24px "JetBrains Mono", monospace';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('20:45', 64, 20);
-                    ctx.font = '9px "JetBrains Mono", monospace';
-                    ctx.fillText('STATUS MODE • READY', 64, 50);
-                } else if (sub === 1) {
-                    ctx.font = 'bold 20px "JetBrains Mono", monospace';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('14.2 V', 64, 22);
-                    ctx.font = '9px "JetBrains Mono", monospace';
-                    ctx.fillText('SAC BINH ON DINH', 64, 48);
-                } else {
-                    ctx.beginPath();
-                    for (let x = 4; x < 124; x++) {
-                        const y = 38 + Math.sin((x + oscOffset) * 0.22) * 10;
-                        if (x === 4) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-                    }
-                    ctx.stroke();
-                    ctx.font = '8px "JetBrains Mono", monospace';
-                    ctx.textAlign = 'left';
-                    ctx.fillText('ADC 16-SAMPLE FILTER', 4, 52);
-                }
-            } else if (mode === 'HUD') {
-                drawAndroidTurn(ctx, sub === 1 ? 5 : 2, 2, 13);
-                ctx.font = 'bold 18px "JetBrains Mono", monospace';
-                ctx.textAlign = 'left';
-                ctx.fillText('180m', 46, 16);
-                ctx.font = '9px "Outfit", sans-serif';
-                ctx.fillText(sub === 2 ? 'CAMERA PHAT NGUOI' : 'Re trai Nguyen Trai', 46, 38);
-                ctx.font = 'bold 11px "JetBrains Mono", monospace';
-                ctx.fillText(`${spd} km/h`, 4, 50);
-            } else if (mode === 'MAP') {
-                ctx.strokeRect(4, 15, 120, 46);
-                ctx.beginPath();
-                ctx.moveTo(12, 54); ctx.lineTo(54, 40); ctx.lineTo(74, 24); ctx.lineTo(114, 20);
-                ctx.lineWidth = 3;
-                ctx.stroke();
-                ctx.lineWidth = 1;
-                ctx.font = '8px "JetBrains Mono", monospace';
-                ctx.textAlign = 'left';
-                ctx.fillText('WAZE MAP STREAM', 8, 18);
+        function updateAndroidSubUI() {
+            const container = document.getElementById('androidSubBtns');
+            const group = document.getElementById('androidSubGroup');
+            container.innerHTML = '';
+            if (andMode === 'STATUS') {
+                group.style.display = 'block';
+                const names = ['S1 Đồng Hồ', 'S2 Tốc Độ', 'S3 Điện Áp', 'S5 Sóng'];
+                names.forEach((n, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = `btn-choice ${i === andSub ? 'active' : ''}`;
+                    btn.innerText = n;
+                    btn.onclick = () => { andSub = i; updateAndroidSubUI(); renderAndroidStudio(); };
+                    container.appendChild(btn);
+                });
+            } else if (andMode === 'HUD') {
+                group.style.display = 'block';
+                const names = ['H1 Classic', 'H2 Split Dash'];
+                names.forEach((n, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = `btn-choice ${i === andSub ? 'active' : ''}`;
+                    btn.innerText = n;
+                    btn.onclick = () => { andSub = i; updateAndroidSubUI(); renderAndroidStudio(); };
+                    container.appendChild(btn);
+                });
             } else {
-                ctx.strokeRect(4, 15, 120, 46);
-                ctx.beginPath();
-                ctx.moveTo(14, 52); ctx.lineTo(62, 34); ctx.lineTo(112, 24);
-                ctx.lineWidth = 2;
-                ctx.stroke();
-                ctx.lineWidth = 1;
-                ctx.fillStyle = C_BG;
-                ctx.fillRect(4, 15, 58, 22);
-                ctx.strokeRect(4, 15, 58, 22);
-                ctx.fillStyle = C_ON;
-                ctx.font = 'bold 10px "JetBrains Mono", monospace';
-                ctx.textAlign = 'left';
-                ctx.fillText(`MIX ${spd}`, 8, 20);
-            }
-
-            if (showWarn && mode !== 'STATUS') {
-                const over = spd > lim;
-                drawSpeedBadge(ctx, 114, 50, 11, String(lim), over && blink);
+                group.style.display = 'none';
             }
         }
 
-        function renderAndroidStudio() {
-            const canvas = document.getElementById('canvasAndroid');
-            if (!canvas) return;
-            drawAndroidScreen(canvas.getContext('2d'), andMode, andSub, andSpeed, andLimit, andWarnOn, andBlink);
+        function toggleAndroidWarn() {
+            andWarn = document.getElementById('andWarnToggle').checked;
+            renderAndroidStudio();
         }
 
-        let gmapsActive = true;
+        function onAndroidSpeedChange(v) {
+            andSpeed = parseInt(v);
+            document.getElementById('andSpeedTxt').innerText = `${v} km/h`;
+            renderAndroidStudio();
+        }
+
+        function setAndroidLimit(lim) {
+            andLimit = lim;
+            document.getElementById('andLimitTxt').innerText = `${lim} km/h`;
+            document.querySelectorAll('#chap-android .btn-grid-4 .btn-choice').forEach(b => {
+                b.classList.toggle('active', b.innerText === `${lim}`);
+            });
+            renderAndroidStudio();
+        }
+
+        // ---------------- 2. LOGIC IOS SYGIC ----------------
+        let iosMode = 'TURN';
         let iosDir = 8;
-        let iosDist = 180;
+        let iosDist = "150 M";
         let iosExit = 2;
+        let iosLimit = 60;
 
-        function setGmapsState(active) {
-            gmapsActive = active;
-            document.getElementById('gmapsBtnStart').classList.toggle('active', active);
-            document.getElementById('gmapsBtnStop').classList.toggle('active', !active);
-            document.getElementById('gmapsSimCaption').innerText = active
-                ? 'GOOGLE MAPS NAV → ÉP HUD THUẦN (KHÔNG MỞ MAP)'
-                : 'GOOGLE MAPS ĐÃ TẮT → TỰ ĐỘNG VỀ STATUS';
-            renderIosStudio();
-        }
-
-        function setIosDir(dir) {
-            iosDir = dir;
-            const btns = document.querySelectorAll('#chap-gmaps .ctrl-block:nth-child(2) .btn-choice');
-            btns.forEach(b => b.classList.remove('active'));
-            event.target.classList.add('active');
-            renderIosStudio();
-        }
-
-        function onIosDistChange(val) {
-            iosDist = parseInt(val);
-            document.getElementById('iosDistTxt').innerText = `${iosDist} m`;
-            renderIosStudio();
+        function renderIosCanvas(ctx, mode, dir, dist, exitNum, limit) {
+            clearCtx(ctx);
+            if (mode === 'TURN') {
+                drawSygicTurn(ctx, 24, 32, dir);
+                for (let y = 0; y < 64; y += 4) ctx.fillRect(50, y, 1, 2);
+                ctx.font = 'bold 17px "JetBrains Mono", monospace';
+                ctx.textAlign = 'left'; ctx.fillText(dist, 54, 24);
+                if (limit > 0) {
+                    drawSpeedBadge(ctx, 68, 46, 12, limit, false);
+                    ctx.font = '8px "JetBrains Mono", monospace';
+                    ctx.fillText('GIỚI HẠN', 86, 42); ctx.fillText('12.6V OK', 86, 52);
+                } else {
+                    ctx.font = 'bold 12px "JetBrains Mono", monospace'; ctx.fillText('12.6 VOLT', 54, 44);
+                    ctx.font = '8px "JetBrains Mono", monospace'; ctx.fillText('SYGIC BLE [OK]', 54, 56);
+                }
+            } else if (mode === 'ROUNDABOUT') {
+                ctx.beginPath(); ctx.arc(24, 32, 18, 0, Math.PI * 2); ctx.stroke();
+                ctx.beginPath(); ctx.arc(24, 32, 12, 0, Math.PI * 2); ctx.stroke();
+                ctx.font = 'bold 14px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(`${exitNum}`, 24, 32);
+                for (let y = 0; y < 64; y += 4) ctx.fillRect(50, y, 1, 2);
+                ctx.font = 'bold 17px "JetBrains Mono", monospace'; ctx.textAlign = 'left'; ctx.fillText('200 M', 54, 24);
+                if (limit > 0) {
+                    drawSpeedBadge(ctx, 68, 46, 12, limit, false);
+                    ctx.font = '8px "JetBrains Mono", monospace'; ctx.fillText(`LỐI RA ${exitNum}`, 86, 42); ctx.fillText('12.6V OK', 86, 52);
+                }
+            } else { // IDLE Screen
+                ctx.font = '8px "Outfit", sans-serif'; ctx.textAlign = 'left'; ctx.fillText('GIỜ: 15:09', 4, 9);
+                ctx.beginPath(); ctx.arc(84, 6, 2, 0, Math.PI * 2); ctx.fill(); ctx.fillText('IPHONE', 90, 9);
+                ctx.fillRect(0, 12, 128, 1);
+                ctx.font = 'bold 26px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText('12.6', 50, 42);
+                ctx.font = 'bold 11px "Outfit", sans-serif'; ctx.fillText('VOLT', 86, 40);
+                ctx.strokeRect(4, 48, 120, 7); ctx.fillRect(6, 50, 65, 3);
+                ctx.font = '6px "JetBrains Mono", monospace'; ctx.textAlign = 'left'; ctx.fillText('10.0V', 4, 63);
+                ctx.textAlign = 'center'; ctx.fillText('12.0V(BÌNH)', 64, 63); ctx.textAlign = 'right'; ctx.fillText('14.8V', 124, 63);
+            }
         }
 
         function renderIosStudio() {
-            const canvas = document.getElementById('canvasIos');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            clearCtx(ctx);
-            ctx.font = '8px "JetBrains Mono", monospace';
-            ctx.textAlign = 'left';
-            ctx.textBaseline = 'top';
-            ctx.fillText(gmapsActive ? 'SRC: GMAPS HUD' : 'SRC: IDLE', 2, 2);
-            ctx.textAlign = 'right';
-            ctx.fillText('12.8V', 125, 2);
-            ctx.fillRect(0, 11, 128, 1);
-
-            if (!gmapsActive) {
-                ctx.font = 'bold 22px "JetBrains Mono", monospace';
-                ctx.textAlign = 'center';
-                ctx.fillText('20:45', 64, 22);
-                ctx.font = '9px "JetBrains Mono", monospace';
-                ctx.fillText('STATUS MODE • CHO LENH', 64, 49);
-                return;
-            }
-
-            drawSygicTurn(ctx, 28, 32, iosDir);
-            ctx.font = 'bold 18px "JetBrains Mono", monospace';
-            ctx.textAlign = 'left';
-            ctx.fillText(`${iosDist}m`, 60, 20);
-            ctx.font = '9px "Outfit", sans-serif';
-            ctx.fillText('Re vao Nguyen Trai', 60, 44);
+            const c = document.getElementById('canvasIos');
+            if (c) renderIosCanvas(c.getContext('2d'), iosMode, iosDir, iosDist, iosExit, iosLimit);
         }
 
+        function setIosMode(mode) {
+            iosMode = mode;
+            document.querySelectorAll('#chap-ios .ctrl-block:first-child .btn-choice').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('onclick').includes(`'${mode}'`));
+            });
+            document.getElementById('iosTurnGroup').style.display = (mode === 'TURN') ? 'block' : 'none';
+            document.getElementById('iosRoundGroup').style.display = (mode === 'ROUNDABOUT') ? 'block' : 'none';
+            renderIosStudio();
+        }
+
+        function setIosDir(dir, dist) {
+            iosDir = dir;
+            iosDist = dist;
+            document.querySelectorAll('#iosTurnGroup .btn-choice').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('onclick').includes(`${dir},`));
+            });
+            renderIosStudio();
+        }
+
+        function setIosExit(ex) {
+            iosExit = ex;
+            document.querySelectorAll('#iosRoundGroup .btn-choice').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('onclick').includes(`${ex}`));
+            });
+            renderIosStudio();
+        }
+
+        function setIosLimit(lim) {
+            iosLimit = lim;
+            document.querySelectorAll('#chap-ios .ctrl-block:last-child .btn-choice').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('onclick').includes(`${lim}`));
+            });
+            renderIosStudio();
+        }
+
+        // ---------------- 3. LOGIC WEB PORTAL SIMULATOR (TYMAP-FACTORY) ----------------
+        let currentFactoryState = 'IDLE'; // IDLE, REBOOTING, OTA_PROGRESS
+        let targetSelectedOs = 'android';
+        let otaPercent = 0;
+
+        function renderFactoryOled() {
+            const c = document.getElementById('canvasFactoryOled');
+            if (!c) return;
+            const ctx = c.getContext('2d');
+            clearCtx(ctx);
+
+            if (currentFactoryState === 'IDLE') {
+                ctx.font = '8px "JetBrains Mono", monospace';
+                ctx.fillText('=== TYMAP FACTORY ===', 4, 10);
+                ctx.fillText('Wi-Fi: TYMAP Portal', 4, 24);
+                ctx.fillText('Pass:  12345678', 4, 36);
+                ctx.fillText('IP:    192.168.4.1', 4, 48);
+                ctx.fillText('Auto-boot: 45s...', 4, 60);
+            } else if (currentFactoryState === 'REBOOTING') {
+                ctx.font = '8px "JetBrains Mono", monospace';
+                ctx.fillText('=== TYMAP DUAL-BOOT ===', 4, 14);
+                ctx.font = 'bold 9px "Outfit", sans-serif';
+                ctx.fillText(`CHUYEN OS: ${targetSelectedOs === 'android' ? 'OTA_0' : 'OTA_1'}`, 4, 32);
+                ctx.font = '8px "JetBrains Mono", monospace';
+                ctx.fillText('Dang khoi dong lai...', 4, 52);
+            } else if (currentFactoryState === 'OTA_PROGRESS') {
+                ctx.font = 'bold 10px "Outfit", sans-serif';
+                ctx.fillText('DANG NAP OTA (.BIN)...', 10, 16);
+                ctx.font = '9px "JetBrains Mono", monospace';
+                ctx.fillText(`${Math.round(otaPercent * 14.3)} KB (${otaPercent}%)`, 10, 34);
+                ctx.strokeRect(10, 42, 108, 10);
+                ctx.fillRect(12, 44, (otaPercent / 100) * 104, 6);
+            }
+        }
+
+        function selectSimOs(os) {
+            targetSelectedOs = os;
+            document.getElementById('simOsAndroid').classList.toggle('active', os === 'android');
+            document.getElementById('simOsIos').classList.toggle('active', os === 'ios');
+        }
+
+        function submitSimSwitch() {
+            currentFactoryState = 'REBOOTING';
+            renderFactoryOled();
+            alert(`✅ ĐÃ LƯU CẤU HÌNH THÀNH CÔNG!\nPhân vùng khởi động tiếp theo: ${targetSelectedOs === 'android' ? 'ota_0 (Android TYMAP)' : 'ota_1 (iOS Sygic)'}\nMàn hình OLED đang hiển thị trạng thái Reboot.`);
+            setTimeout(() => {
+                currentFactoryState = 'IDLE';
+                renderFactoryOled();
+            }, 3500);
+        }
+
+        function onSimFileSelected() {
+            alert("Đã chọn file firmware: tymap_firmware_v2.bin (1.43 MB)");
+        }
+
+        function submitSimOta() {
+            currentFactoryState = 'OTA_PROGRESS';
+            otaPercent = 0;
+            const target = document.getElementById('simOtaPart').value;
+            const interval = setInterval(() => {
+                otaPercent += 10;
+                renderFactoryOled();
+                if (otaPercent >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        alert(`🎉 NẠP FIRMWARE THÀNH CÔNG VÀO PHÂN VÙNG [${target}]!\nThiết bị sẽ tự động kiểm tra checksum SHA-256 và khởi động lại.`);
+                        currentFactoryState = 'IDLE';
+                        renderFactoryOled();
+                    }, 500);
+                }
+            }, 250);
+        }
+
+        // ---------------- TẢI ẢNH PNG PIXEL-ART SẮC NÉT ----------------
+        function exportOledImage(canvasId, name) {
+            const c = document.getElementById(canvasId);
+            if (!c) return;
+            const up = document.createElement('canvas');
+            up.width = 512; up.height = 256;
+            const upCtx = up.getContext('2d');
+            upCtx.imageSmoothingEnabled = false;
+            upCtx.drawImage(c, 0, 0, 512, 256);
+            const a = document.createElement('a');
+            a.download = `${name}_512x256.png`;
+            a.href = up.toDataURL('image/png');
+            a.click();
+        }
+
+        // ---------------- KHỞI TẠO GALLERIES ----------------
         const andGallery = [
-            { title: '1. STATUS — Chờ Kết Nối', desc: 'Hiển thị đồng hồ, trạng thái BLE và điện áp bình ắc quy.', mode: 'STATUS', sub: 0 },
-            { title: '2. HUD — Dẫn Đường Chuẩn', desc: 'Mũi tên lớn, khoảng cách, tên đường & tốc độ hiện tại.', mode: 'HUD', sub: 0 },
-            { title: '3. MAP — Truyền Bản Đồ', desc: 'Luồng khung hình bản đồ trực tiếp từ ứng dụng Waze.', mode: 'MAP', sub: 0 },
-            { title: '4. MIX — Bản Đồ + Mini HUD', desc: 'Vừa xem bản đồ vừa theo dõi tốc độ và giới hạn tốc độ.', mode: 'MIX', sub: 0 }
+            { id: 'g_and_s1', title: 'STATUS S1: Chrono Clock', tag: 'Android Clock', desc: 'Đồng hồ số lớn, ngày tháng, nhiệt độ và điện áp xe.', fn: (ctx) => renderAndroidCanvas(ctx, 'STATUS', 0, true, 60, 68, false) },
+            { id: 'g_and_s2', title: 'STATUS S2: Digital Speed', tag: 'Android GPS', desc: 'Đồng hồ tốc độ lớn kèm thanh đo và biển báo 60.', fn: (ctx) => renderAndroidCanvas(ctx, 'STATUS', 1, true, 60, 68, true) },
+            { id: 'g_and_s3', title: 'STATUS S3: Voltmeter Pro', tag: 'Ắc Quy', desc: 'Vôn kế điện tử chính xác ±0.05V kèm thang sạc.', fn: (ctx) => renderAndroidCanvas(ctx, 'STATUS', 2, true, 60, 68, false) },
+            { id: 'g_and_s5', title: 'STATUS S5: Oscilloscope', tag: '30 FPS Realtime', desc: 'Sóng sạc bình xe máy thời gian thực phát hiện hư sạc.', fn: (ctx) => renderAndroidCanvas(ctx, 'STATUS', 3, true, 60, 68, false) },
+            { id: 'g_and_h1', title: 'HUD H1: Classic Boxed', tag: 'Dẫn Đường H1', desc: 'Mũi tên rẽ lớn, tên đường tiếng Việt và khoảng cách.', fn: (ctx) => renderAndroidCanvas(ctx, 'HUD', 0, true, 60, 68, true) },
+            { id: 'g_and_h2', title: 'HUD H2: Split Dashboard', tag: 'Dẫn Đường H2', desc: 'Cột trái tốc độ & biển báo, cột phải mũi tên rẽ.', fn: (ctx) => renderAndroidCanvas(ctx, 'HUD', 1, true, 60, 68, false) },
+            { id: 'g_and_map', title: 'MAP: Bitmap Stream 1BPP', tag: 'Bản Đồ Live', desc: 'Bản đồ mini nhận trực tiếp qua Bluetooth từ app.', fn: (ctx) => renderAndroidCanvas(ctx, 'MAP', 0, true, 60, 68, false) }
         ];
 
-        function populateGallery(containerId, items) {
-            const container = document.getElementById(containerId);
+        const iosGallery = [
+            { id: 'g_ios_left', title: 'Sygic: Rẽ Trái 150M', tag: 'iOS Sygic BLE', desc: 'Mũi tên Vector rẽ trái đậm nét chuẩn app Sygic.', fn: (ctx) => renderIosCanvas(ctx, 'TURN', 8, '150 M', 2, 60) },
+            { id: 'g_ios_right', title: 'Sygic: Rẽ Phải 80M', tag: 'iOS Sygic BLE', desc: 'Mũi tên Vector rẽ phải rõ nét kèm cự ly số lớn.', fn: (ctx) => renderIosCanvas(ctx, 'TURN', 10, '80 M', 2, 60) },
+            { id: 'g_ios_straight', title: 'Sygic: Đi Thẳng 1.2KM', tag: 'iOS Sygic BLE', desc: 'Mũi tên đi thẳng xa lộ kèm biển báo tốc độ 80.', fn: (ctx) => renderIosCanvas(ctx, 'TURN', 13, '1.2 KM', 2, 80) },
+            { id: 'g_ios_uturn', title: 'Sygic: Quay Đầu U-Turn', tag: 'iOS Sygic BLE', desc: 'Biểu tượng quay đầu vòng cung U-turn chính xác.', fn: (ctx) => renderIosCanvas(ctx, 'TURN', 14, '50 M', 2, 50) },
+            { id: 'g_ios_round', title: 'Sygic: Vòng Xuyến Lối 2', tag: 'Roundabout', desc: 'Vòng tròn đôi với số lối ra thoát vòng xuyến (Lối 2).', fn: (ctx) => renderIosCanvas(ctx, 'ROUNDABOUT', 8, '200 M', 2, 60) },
+            { id: 'g_ios_idle', title: 'Sygic: Màn Chờ (Idle)', tag: 'iOS Standby', desc: 'Đồng hồ, trạng thái iPhone BLE, điện áp số lớn & thước bar.', fn: (ctx) => renderIosCanvas(ctx, 'IDLE', 8, '150 M', 2, 0) }
+        ];
+
+        function populateGallery(gridId, items) {
+            const container = document.getElementById(gridId);
             if (!container) return;
             container.innerHTML = '';
-            items.forEach((item, idx) => {
+            items.forEach(it => {
                 const card = document.createElement('div');
                 card.className = 'gallery-card';
-                const cid = `${containerId}_c_${idx}`;
                 card.innerHTML = `
-                    <div class="gallery-canvas-wrap">
-                        <canvas id="${cid}" width="128" height="64"></canvas>
+                    <div class="gallery-card-top">
+                        <span class="gallery-card-title">${it.title}</span>
+                        <span class="gallery-tag">${it.tag}</span>
                     </div>
-                    <div class="gallery-title">${item.title}</div>
-                    <div class="gallery-desc">${item.desc}</div>
+                    <div class="gallery-canvas-wrap">
+                        <canvas id="${it.id}" width="128" height="64"></canvas>
+                    </div>
+                    <div class="gallery-desc">${it.desc}</div>
+                    <div class="gallery-footer">
+                        <span style="font-size:10px; color:var(--text-muted); font-family:'JetBrains Mono'">SH1106 128x64</span>
+                        <button class="btn-download-thumb" onclick="exportOledImage('${it.id}', '${it.id}')">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            Tải Ảnh PNG
+                        </button>
+                    </div>
                 `;
                 container.appendChild(card);
-                const c = document.getElementById(cid);
-                drawAndroidScreen(c.getContext('2d'), item.mode, item.sub, 58, 60, true, false);
+                setTimeout(() => {
+                    const c = document.getElementById(it.id);
+                    if (c) it.fn(c.getContext('2d'));
+                }, 60);
             });
         }
 
+        // Loop animation
         setInterval(() => {
             andBlink = !andBlink;
             oscOffset += 2;
@@ -2870,68 +3197,378 @@
             renderIosStudio();
         }, 500);
 
-        function fmtBytes(bytes) {
-            if (!bytes) return '—';
-            if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + ' MB';
-            return Math.round(bytes / 1024) + ' KB';
+        function checkVideos() {
+            const vAnd = document.getElementById('videoPlayerAndroid');
+            const pAnd = document.getElementById('videoPlaceholderAndroid');
+            if (vAnd && vAnd.getAttribute('src') && vAnd.getAttribute('src').trim().length > 0) {
+                vAnd.style.display = 'block';
+                if (pAnd) pAnd.style.display = 'none';
+            }
+
+            const vIos = document.getElementById('videoPlayerIos');
+            const pIos = document.getElementById('videoPlaceholderIos');
+            if (vIos && vIos.getAttribute('src') && vIos.getAttribute('src').trim().length > 0) {
+                vIos.style.display = 'block';
+                if (pIos) pIos.style.display = 'none';
+            }
+
+            const vWire = document.getElementById('videoPlayerWiring');
+            const pWire = document.getElementById('videoPlaceholderWiring');
+            if (vWire && vWire.getAttribute('src') && vWire.getAttribute('src').trim().length > 0) {
+                vWire.style.display = 'block';
+                if (pWire) pWire.style.display = 'none';
+            }
         }
 
-        async function fetchTymapWazeOta() {
-            const ts = Date.now();
+        // =========================================================================
+        // TỰ ĐỘNG PHÂN GIẢI & CẬP NHẬT LINK TẢI APK MỚI NHẤT TỪ GITHUB RELEASES
+        // =========================================================================
+        async function fetchLatestApkRelease() {
+            const apiUrl = 'https://api.github.com/repos/phamngocty/tymapwebside/releases/latest';
             try {
-                const r = await fetch('https://raw.githubusercontent.com/phamngocty/tymapwebside/main/tymap_waze_ota.json?t=' + ts);
-                if (r.ok) {
-                    const data = await r.json();
-                    const b = data.build || {};
-                    if (b.downloadUrl) {
-                        document.querySelectorAll('a.dynamic-apk-link, a.btn-apk-cta').forEach(a => {
-                            a.href = b.downloadUrl;
-                            a.setAttribute('download', 'TYMAP_Waze_full.apk');
+                const response = await fetch(apiUrl);
+                if (!response.ok) throw new Error('GitHub API HTTP ' + response.status);
+                const data = await response.json();
+
+                if (data && Array.isArray(data.assets) && data.assets.length > 0) {
+                    const apkAssets = data.assets.filter(a => a.name && a.name.toLowerCase().endsWith('.apk'));
+                    if (apkAssets.length > 0) {
+                        // Thứ tự ưu tiên: TYMAP.apk -> file có chữ "release" -> file APK đầu tiên (ví dụ app-debug.apk)
+                        let targetApk = apkAssets.find(a => a.name.toLowerCase() === 'tymap.apk');
+                        if (!targetApk) {
+                            targetApk = apkAssets.find(a => a.name.toLowerCase().includes('release'));
+                        }
+                        if (!targetApk) {
+                            targetApk = apkAssets[0];
+                        }
+
+                        const downloadUrl = targetApk.browser_download_url;
+                        const fileName = targetApk.name;
+                        const tagName = data.tag_name || '';
+
+                        console.log(`[TYMAP Web] Tự động cập nhật APK mới nhất: ${fileName} (${tagName}) -> ${downloadUrl}`);
+
+                        const apkLinks = document.querySelectorAll('a.dynamic-apk-link, a.btn-apk-cta, a[download*=".apk"], a[href*="releases"][href*=".apk"]');
+                        apkLinks.forEach(link => {
+                            link.href = downloadUrl;
+                            link.setAttribute('download', fileName);
+                            link.setAttribute('target', '_blank');
+                            link.setAttribute('rel', 'noopener noreferrer');
+                            link.title = `Tải ứng dụng TYMAP (${fileName} ${tagName}) cho Android`;
                         });
-                    }
-                    if (b.buildName) {
-                        const btnText = document.querySelector('.apk-btn-text');
-                        if (btnText) btnText.textContent = `⚡ Tải TYMAP Waze (${b.buildName})`;
-                        const bv = document.getElementById('wazeBadgeVer');
-                        if (bv) bv.textContent = `WAZE ${b.buildName} • BLE TYMAP-S3`;
-                        const ov = document.getElementById('otaAppVer');
-                        if (ov) ov.textContent = b.buildName;
-                    }
-                    if (data.changelog) {
-                        const oc = document.getElementById('otaAppChangelog');
-                        if (oc) oc.textContent = data.changelog;
-                    }
-                    const om = document.getElementById('otaAppMeta');
-                    if (om) om.textContent = `Build #${b.otaBuildId || '—'} • ${fmtBytes(b.size)}`;
-                }
-            } catch (_) {}
 
+                        const btnText = document.querySelector('.apk-btn-text');
+                        if (btnText && tagName) {
+                            btnText.innerHTML = `⚡ Tải App TYMAP (APK ${tagName})`;
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn('[TYMAP Web] Không thể lấy release mới qua GitHub API, sử dụng fallback mặc định:', err);
+            }
+        }
+
+        // Kích hoạt fetch API ngay lập tức không cần chờ toàn bộ tài nguyên nặng tải xong
+        // replaced by fetchTymapWazeManifest();
+
+
+        // ==================== TYMAP WAZE: S3 ROUND 240x240 + C3 OLED 128x64 ====================
+        let wazeHw = 's3';
+
+        const s3SubMap = {
+            'STATUS': ['0: Kim + Lịch', '1: Cluster GPS', '2: M4A 3D'],
+            'HUD': ['0: WZ-1 Waze', '1: Cruise HUD', '2: Sport Ring', '3: 3D Lane'],
+            'MAP': ['0: MAP-2 Ring', '1: Thuần Bản Đồ'],
+            'MIX': ['0: MH1 Pill', '1: MIX-1 Waze', '2: MIX Bottom Sheet']
+        };
+
+        const c3SubMap = {
+            'STATUS': ['0: S1 Big Clock', '1: S2 Speed Pill', '2: S3 Voltage', '3: S4 Chrono Radar'],
+            'HUD': ['0: H1 Classic Boxed', '1: H2 Split Dash', '2: H3 Big Arrow'],
+            'MAP': ['0: Pure Map 100%', '1: M1 Map + Mini HUD'],
+            'MIX': ['0: M1 Map + Mini HUD', '1: M2 Split Map + HUD']
+        };
+
+        function setWazeHardware(hw) {
+            wazeHw = hw;
+            document.getElementById('hwBtnS3').classList.toggle('active', hw === 's3');
+            document.getElementById('hwBtnC3').classList.toggle('active', hw === 'c3');
+            document.getElementById('wrapS3Round').style.display = hw === 's3' ? 'block' : 'none';
+            document.getElementById('wrapC3Oled').style.display = hw === 'c3' ? 'block' : 'none';
+            document.getElementById('wazeBezelCaption').innerText = hw === 's3'
+                ? 'ESP32-S3 GC9A01 • MÀN TRÒN 240×240 (TYMAP WAZE)'
+                : 'ESP32-C3 OLED • MÀN 128×64 (TYMAP WAZE)';
+            andSub = 0;
+            updateWazeSubUI();
+            renderWazeStudio();
+        }
+
+        function updateWazeSubUI() {
+            const group = document.getElementById('androidSubBtns');
+            if (!group) return;
+            const map = wazeHw === 's3' ? s3SubMap : c3SubMap;
+            const list = map[andMode] || [];
+            group.innerHTML = '';
+            list.forEach((label, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-choice' + (idx === andSub ? ' active' : '');
+                btn.innerText = label;
+                btn.onclick = () => {
+                    andSub = idx;
+                    updateWazeSubUI();
+                    renderWazeStudio();
+                };
+                group.appendChild(btn);
+            });
+        }
+
+        function drawS3RoundScreen(ctx, mode, sub, spd, lim, showWarn, blink) {
+            ctx.save();
+            ctx.fillStyle = '#040812';
+            ctx.fillRect(0, 0, 240, 240);
+            ctx.beginPath();
+            ctx.arc(120, 120, 118, 0, Math.PI * 2);
+            ctx.clip();
+
+            // Outer ring
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(120, 120, 114, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Top BLE + Voltage
+            ctx.font = 'bold 11px "JetBrains Mono", monospace';
+            ctx.fillStyle = '#38bdf8';
+            ctx.textAlign = 'center';
+            ctx.fillText('BLE: TYMAP-S3  •  12.8V', 120, 26);
+
+            if (mode === 'STATUS') {
+                if (sub === 0) {
+                    // Kim + Lich
+                    ctx.strokeStyle = '#00f0ff';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(120, 120, 82, 0.75 * Math.PI, 2.25 * Math.PI);
+                    ctx.stroke();
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.font = 'bold 34px "JetBrains Mono", monospace';
+                    ctx.fillText('20:52', 120, 118);
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.font = '12px "Outfit", sans-serif';
+                    ctx.fillText('STATUS • Kim + Lịch', 120, 148);
+                } else if (sub === 1) {
+                    // Cluster GPS
+                    ctx.fillStyle = '#10b981';
+                    ctx.font = 'bold 42px "JetBrains Mono", monospace';
+                    ctx.fillText('00', 120, 118);
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.font = '12px "JetBrains Mono", monospace';
+                    ctx.fillText('KM/H • CLUSTER GPS', 120, 146);
+                } else {
+                    // M4A 3D
+                    ctx.strokeStyle = '#a855f7';
+                    ctx.lineWidth = 4;
+                    ctx.beginPath();
+                    ctx.arc(120, 126, 72, Math.PI, 2 * Math.PI);
+                    ctx.stroke();
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.font = 'bold 28px "JetBrains Mono", monospace';
+                    ctx.fillText('14.1V', 120, 126);
+                    ctx.fillStyle = '#c084fc';
+                    ctx.font = '12px "Outfit", sans-serif';
+                    ctx.fillText('M4A 3D • SẠC ỔN ĐỊNH', 120, 156);
+                }
+            } else if (mode === 'HUD') {
+                if (sub === 3) {
+                    // 3D Lane
+                    ctx.strokeStyle = '#0ea5e9';
+                    ctx.lineWidth = 4;
+                    ctx.beginPath();
+                    ctx.moveTo(68, 220); ctx.quadraticCurveTo(96, 150, 145, 115);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(172, 220); ctx.quadraticCurveTo(148, 150, 178, 115);
+                    ctx.stroke();
+                } else if (sub === 2) {
+                    // Sport Ring
+                    ctx.strokeStyle = '#00f0ff';
+                    ctx.lineWidth = 7;
+                    ctx.beginPath();
+                    ctx.arc(120, 120, 102, 0.8 * Math.PI, 1.9 * Math.PI);
+                    ctx.stroke();
+                }
+                // Turn arrow + distance
+                ctx.fillStyle = '#00f0ff';
+                ctx.font = 'bold 44px sans-serif';
+                ctx.fillText('↱', 92, 82);
+                ctx.fillStyle = '#facc15';
+                ctx.font = 'bold 24px "JetBrains Mono", monospace';
+                ctx.fillText('180m', 148, 80);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 14px "Outfit", sans-serif';
+                ctx.fillText('Nguyễn Trãi', 120, 116);
+                ctx.fillStyle = '#34d399';
+                ctx.font = 'bold 30px "JetBrains Mono", monospace';
+                ctx.fillText(`${spd}`, 90, 172);
+                ctx.font = '11px "JetBrains Mono", monospace';
+                ctx.fillText('km/h', 90, 190);
+            } else if (mode === 'MAP') {
+                ctx.fillStyle = '#0b1c34';
+                ctx.fillRect(0, 0, 240, 240);
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 7;
+                ctx.beginPath();
+                ctx.moveTo(55, 210); ctx.lineTo(105, 140); ctx.lineTo(145, 92); ctx.lineTo(195, 55);
+                ctx.stroke();
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = 'bold 12px "JetBrains Mono", monospace';
+                ctx.fillText('MAP STREAM (WAZE)', 120, 34);
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillText(`${spd} km/h`, 120, 206);
+            } else {
+                // MIX
+                ctx.fillStyle = '#0b1c34';
+                ctx.fillRect(0, 0, 240, 240);
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.moveTo(60, 205); ctx.lineTo(115, 130); ctx.lineTo(180, 70);
+                ctx.stroke();
+                // Floating Pill / Bottom Sheet
+                ctx.fillStyle = 'rgba(6, 10, 20, 0.88)';
+                ctx.fillRect(36, 132, 168, 70);
+                ctx.strokeStyle = '#00f0ff';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(36, 132, 168, 70);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 18px "JetBrains Mono", monospace';
+                ctx.fillText('↱ 180m', 100, 158);
+                ctx.fillStyle = '#34d399';
+                ctx.font = 'bold 14px "JetBrains Mono", monospace';
+                ctx.fillText(`${spd} km/h • MIX`, 105, 184);
+            }
+
+            if (showWarn && mode !== 'STATUS') {
+                const over = spd > lim;
+                ctx.fillStyle = (over && blink) ? '#ef4444' : '#ffffff';
+                ctx.beginPath();
+                ctx.arc(165, 170, 20, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+                ctx.fillStyle = (over && blink) ? '#ffffff' : '#0f172a';
+                ctx.font = 'bold 14px "JetBrains Mono", monospace';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(String(lim), 165, 171);
+            }
+            ctx.restore();
+        }
+
+        function exportWazeScreen() {
+            if (wazeHw === 'c3') {
+                exportOledImage('canvasAndroid', 'tymap_waze_c3_128x64');
+                return;
+            }
+            const src = document.getElementById('canvasS3Round');
+            const link = document.createElement('a');
+            link.download = 'tymap_waze_s3_240x240.png';
+            link.href = src.toDataURL('image/png');
+            link.click();
+        }
+
+        function renderWazeStudio() {
+            if (wazeHw === 's3') {
+                const c = document.getElementById('canvasS3Round');
+                if (c) drawS3RoundScreen(c.getContext('2d'), andMode, andSub, andSpeed, andLimit, andWarnOn, andBlink);
+            } else {
+                renderAndroidStudio();
+            }
+        }
+
+        const origSetAndroidMode = setAndroidMode;
+        setAndroidMode = function(mode) {
+            andMode = mode;
+            andSub = 0;
+            const btns = document.querySelectorAll('#chap-android .studio-controls .ctrl-block:first-child .btn-choice');
+            btns.forEach(b => b.classList.toggle('active', b.innerText.trim() === mode));
+            updateWazeSubUI();
+            renderWazeStudio();
+        };
+
+        const s3GalleryItems = [
+            { title: '1. STATUS: Kim + Lịch', desc: 'Màn chờ tròn ESP32-S3 với đồng hồ lớn & điện áp bình.', mode: 'STATUS', sub: 0 },
+            { title: '2. STATUS: Cluster GPS', desc: 'Đồng hồ tốc độ trung tâm khi đang kết nối BLE.', mode: 'STATUS', sub: 1 },
+            { title: '3. HUD: WZ-1 Waze', desc: 'Mũi tên lớn + cự ly vàng + tên đường + tốc độ Waze.', mode: 'HUD', sub: 0 },
+            { title: '4. HUD: Sport Ring', desc: 'Vòng tua màu neon thể thao kết hợp chỉ dẫn rẽ.', mode: 'HUD', sub: 2 },
+            { title: '5. HUD: 3D Lane', desc: 'Làn đường 3D xanh cong theo ngã rẽ sắp tới.', mode: 'HUD', sub: 3 },
+            { title: '6. MAP: Thuần Bản Đồ', desc: 'Hiển thị luồng khung hình bản đồ trực tiếp từ Waze.', mode: 'MAP', sub: 0 },
+            { title: '7. MIX: Bottom Sheet / Pill', desc: 'Nền bản đồ kèm thanh chỉ dẫn mũi tên & biển tốc độ.', mode: 'MIX', sub: 0 }
+        ];
+
+        function populateS3Gallery() {
+            const container = document.getElementById('galleryS3Round');
+            if (!container) return;
+            container.innerHTML = '';
+            s3GalleryItems.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'gallery-card';
+                const cid = `s3_gal_${idx}`;
+                card.innerHTML = `
+                    <div class="gallery-canvas-wrap" style="padding:10px;">
+                        <canvas id="${cid}" width="240" height="240" style="width:140px; height:140px; border-radius:50%; margin:0 auto; display:block;"></canvas>
+                    </div>
+                    <div class="gallery-title">${item.title}</div>
+                    <div class="gallery-desc">${item.desc}</div>
+                `;
+                container.appendChild(card);
+                const c = document.getElementById(cid);
+                drawS3RoundScreen(c.getContext('2d'), item.mode, item.sub, 58, 60, true, false);
+            });
+        }
+
+        async function fetchTymapWazeManifest() {
             try {
-                const rf = await fetch('https://raw.githubusercontent.com/phamngocty/tymapwebside/main/tymap_fw_ota.json?t=' + ts);
-                if (rf.ok) {
-                    const fw = await rf.json();
-                    if (fw.s3) {
-                        document.getElementById('otaS3Ver').textContent = 'v' + fw.s3.version;
-                        if (fw.s3.changelog) document.getElementById('otaS3Changelog').textContent = fw.s3.changelog;
-                        if (fw.s3.downloadUrl) document.getElementById('otaS3Link').href = fw.s3.downloadUrl;
-                        document.getElementById('otaS3Meta').textContent = `Dung lượng: ${fmtBytes(fw.s3.size)}`;
-                    }
-                    if (fw.c3) {
-                        document.getElementById('otaC3Ver').textContent = 'v' + fw.c3.version;
-                        if (fw.c3.changelog) document.getElementById('otaC3Changelog').textContent = fw.c3.changelog;
-                        if (fw.c3.downloadUrl) document.getElementById('otaC3Link').href = fw.c3.downloadUrl;
-                        document.getElementById('otaC3Meta').textContent = `Dung lượng: ${fmtBytes(fw.c3.size)}`;
-                    }
+                const r = await fetch('https://raw.githubusercontent.com/phamngocty/tymapwebside/main/tymap_waze_ota.json?t=' + Date.now());
+                if (!r.ok) return;
+                const d = await r.json();
+                const b = d.build || {};
+                if (b.downloadUrl) {
+                    document.querySelectorAll('a.dynamic-apk-link, a.btn-apk-cta').forEach(a => {
+                        a.href = b.downloadUrl;
+                        a.setAttribute('download', 'TYMAP_Waze_full.apk');
+                    });
+                }
+                if (b.buildName) {
+                    const t = document.querySelector('.apk-btn-text');
+                    if (t) t.textContent = `⚡ Tải TYMAP Waze (${b.buildName})`;
+                    const wb = document.getElementById('wazeHeaderBadge');
+                    if (wb) wb.textContent = `WAZE ${b.buildName} • HLP/1`;
                 }
             } catch (_) {}
         }
+
+        setInterval(() => {
+            if (wazeHw === 's3') renderWazeStudio();
+        }, 500);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateWazeSubUI();
+            renderWazeStudio();
+            populateS3Gallery();
+            fetchTymapWazeManifest();
+        });
 
         window.addEventListener('DOMContentLoaded', () => {
             updateAndroidSubUI();
             renderAndroidStudio();
             renderIosStudio();
+            renderFactoryOled();
             populateGallery('galleryAndroid', andGallery);
-            fetchTymapWazeOta();
+            populateGallery('galleryIos', iosGallery);
+            checkVideos();
+            // replaced by fetchTymapWazeManifest();
         });
     </script>
 </body>
