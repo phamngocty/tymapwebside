@@ -3557,15 +3557,15 @@
         function renderWazeStudio() {
             if (wazeHw === 's3') {
                 const c = document.getElementById('canvasS3Round');
-                if (c) drawS3RoundScreen(c.getContext('2d'), andMode, andSub, andSpeed, andLimit, andWarnOn, andBlink);
+                if (c) drawS3RoundScreen(c.getContext('2d'), andMode, andSub, andSpeed, andLimit, andWarn, andBlink);
             } else {
                 const c = document.getElementById('canvasAndroid');
                 if (c) {
                     const ctx = c.getContext('2d');
                     if (andMode === 'MIX') {
-                        drawAndroidScreen(ctx, 'MAP', 0, andSpeed, andLimit, andWarnOn, andBlink);
+                        renderAndroidCanvas(ctx, 'MAP', 0, andWarn, andLimit, andSpeed, andBlink);
                     } else {
-                        drawAndroidScreen(ctx, andMode, andSub, andSpeed, andLimit, andWarnOn, andBlink);
+                        renderAndroidCanvas(ctx, andMode, andSub, andWarn, andLimit, andSpeed, andBlink);
                     }
                 }
             }
