@@ -30,33 +30,12 @@ Tài liệu hướng dẫn chính thức cho hệ thống **TYMAP Waze** gồm �
 
 ---
 
-## 3. Sơ đồ đấu nối phần cứng (Pinout)
+## 3. Lắp đặt nguồn 2 dây chuẩn xe máy (Plug & Play)
 
-### 3.1. ESP32-S3 + Màn hình tròn GC9A01 (240×240 SPI)
-
-| Chức năng | Chân trên module | GPIO ESP32-S3 | Ghi chú |
-| :--- | :--- | :--- | :--- |
-| SPI Clock | `SCL` / `CLK` | **GPIO 13** | SPI 80MHz |
-| SPI Data | `SDA` / `DIN` | **GPIO 12** | MOSI |
-| Data / Command | `DC` | **GPIO 11** | — |
-| Chip Select | `CS` | **GPIO 10** | — |
-| Reset | `RST` / `RES` | **GPIO 9** | — |
-| Backlight | `BL` / `BLK` | **GPIO 14** | Mức HIGH |
-| Nút `MODE` | Nút bấm 1 | **GPIO 1** | Kéo xuống `GND` khi bấm |
-| Nút `ZOOM` | Nút bấm 2 | **GPIO 2** | Kéo xuống `GND` khi bấm |
-| Đo điện áp bình | Cầu phân áp | **GPIO 3** | `R1 = 100kΩ`, `R2 = 10kΩ` (tỷ lệ `×11.0`) |
-| USB Native | Type-C | **GPIO 19 (D-), GPIO 20 (D+)** | Nạp firmware & Serial debug |
-
-### 3.2. ESP32-C3 + Màn hình OLED SSD1306 (128×64 I2C)
-
-| Chức năng | Chân trên module | GPIO ESP32-C3 | Ghi chú |
-| :--- | :--- | :--- | :--- |
-| I2C Data | `SDA` | **GPIO 6** | — |
-| I2C Clock | `SCL` | **GPIO 7** | — |
-| Nút `MODE` | Nút bấm 1 | **GPIO 2** | Kéo xuống `GND` khi bấm |
-| Nút `ZOOM` | Nút bấm 2 | **GPIO 3** | Kéo xuống `GND` khi bấm |
-| Đo điện áp bình | Cầu phân áp | **GPIO 0** | `R1 = 100kΩ`, `R2 = 10kΩ` (tỷ lệ `×11.0`) |
-| USB Native | Type-C | **GPIO 18 (D-), GPIO 19 (D+)** | Nạp firmware & Serial debug |
+Bộ thương mại chỉ cần cấp **2 dây nguồn 12V**:
+- **Dây Đỏ (+12V sau khóa):** đấu vào dây dương sau khóa tại công tắc phanh trước (Honda thường là dây **Đen**, Yamaha thường là dây **Nâu**; bật khóa không bóp thắng đo có 12V).
+- **Dây Đen (- Mass):** đấu vào ốc sườn kim loại hoặc dây Mass đầu đèn.
+- Bật chìa khóa xe là màn hình khởi động ngay, tắt khóa là ngắt hoàn toàn không gây hao bình.
 
 ---
 
