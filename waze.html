@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TYMAP Waze — HUD Dẫn Đường Waze & Google Maps Cho ESP32-S3 / ESP32-C3</title>
+    <meta name="description"
+        content="Trang web chính thức & Hướng dẫn sử dụng TYMAP Waze: dẫn đường Waze, tích hợp Google Maps HUD, truyền bản đồ MAP/MIX, kết nối BLE ESP32-S3 GC9A01 & ESP32-C3 OLED, tải APK & Firmware OTA.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #060911;
+            --bg-elev: #0c1322;
+            --bg-card: #111b2e;
+            --bg-card-hover: #16233b;
+            --border: rgba(148, 163, 184, 0.14);
+            --border-strong: rgba(56, 189, 248, 0.32);
+            --text: #f8fafc;
+            --text-dim: #94a3b8;
+            --text-muted: #64748b;
+            --cyan: #38bdf8;
+            --cyan-bright: #00f0ff;
+            --green: #10b981;
+            --amber: #f59e0b;
+            --red: #f43f5e;
+            --purple: #a855f7;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.12), transparent 36%),
+                radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.08), transparent 38%),
+                radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.07), transparent 42%);
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(6, 9, 17, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 66px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--cyan-bright), #2563eb);
+            display: grid;
+            place-items: center;
+            color: #03101d;
+            font-weight: 900;
+            font-size: 0.95rem;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.93rem;
+            font-weight: 600;
+            transition: color 0.18s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan-bright);
+        }
+
+        .nav-classic {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+            font-size: 0.82rem !important;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 64px 0 42px;
+            text-align: center;
+        }
+
+        .pill-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid var(--border);
+            background: rgba(17, 27, 46, 0.85);
+            color: var(--text-dim);
+        }
+
+        .pill-cyan {
+            border-color: rgba(0, 240, 255, 0.35);
+            color: var(--cyan-bright);
+            background: rgba(0, 240, 255, 0.08);
+        }
+
+        .pill-green {
+            border-color: rgba(16, 185, 129, 0.35);
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.1rem, 5vw, 3.6rem);
+            font-weight: 900;
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--cyan-bright), #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            max-width: 760px;
+            margin: 0 auto 30px;
+            color: var(--text-dim);
+            font-size: 1.08rem;
+        }
+
+        .cta-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.96rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform 0.16s, box-shadow 0.16s, background 0.16s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--cyan-bright), #0284c7);
+            color: #03101d;
+            box-shadow: 0 10px 28px rgba(0, 240, 255, 0.25);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text);
+            border-color: var(--border-strong);
+        }
+
+        /* Section */
+        section {
+            padding: 54px 0;
+        }
+
+        .section-head {
+            margin-bottom: 28px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--cyan-bright);
+            margin-bottom: 8px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(1.55rem, 3vw, 2.2rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .section-head p {
+            color: var(--text-dim);
+            max-width: 720px;
+        }
+
+        /* Grids & Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        /* Download Cards */
+        .dl-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            border-color: var(--border-strong);
+        }
+
+        .dl-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .ver-badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--cyan-bright);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+
+        .meta-box {
+            background: rgba(6, 9, 17, 0.7);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            word-break: break-all;
+        }
+
+        .dl-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            padding: 9px 14px;
+            font-size: 0.86rem;
+            border-radius: 10px;
+        }
+
+        /* Simulator */
+        .sim-wrap {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .sim-stage {
+            background: radial-gradient(circle at center, #111c33 0%, #070b14 75%);
+            border: 1px solid var(--border-strong);
+            border-radius: 22px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .screen-s3 {
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: #02050a;
+            border: 8px solid #1e293b;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), 0 18px 40px rgba(0, 0, 0, 0.75);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .screen-c3 {
+            width: 256px;
+            height: 128px;
+            border-radius: 12px;
+            background: #02060c;
+            border: 6px solid #1e293b;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), 0 18px 40px rgba(0, 0, 0, 0.75);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            color: #67e8f9;
+        }
+
+        .sim-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .tab-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tab-btn {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-elev);
+            color: var(--text-dim);
+            font-weight: 700;
+            font-size: 0.86rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .tab-btn.active {
+            background: rgba(0, 240, 255, 0.14);
+            color: var(--cyan-bright);
+            border-color: rgba(0, 240, 255, 0.45);
+        }
+
+        /* Steps */
+        .step-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .step-item {
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 16px;
+            align-items: start;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+        }
+
+        .step-num {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            color: var(--cyan-bright);
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 1.05rem;
+        }
+
+        .step-item ul {
+            margin-top: 8px;
+            padding-left: 18px;
+            color: var(--text-dim);
+            font-size: 0.94rem;
+        }
+
+        .step-item li {
+            margin-bottom: 4px;
+        }
+
+        /* Table */
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg-card);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        th,
+        td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: rgba(6, 9, 17, 0.75);
+            color: var(--cyan-bright);
+            font-weight: 700;
+            font-size: 0.84rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* FAQ */
+        .faq-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        details {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        details p {
+            margin-top: 10px;
+            color: var(--text-dim);
+            font-size: 0.94rem;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 30px 0 44px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 900px) {
+            .grid-3,
+            .grid-2,
+            .sim-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="#">
+                <span class="brand-dot">TY</span>
+                <span>TYMAP Waze</span>
+            </a>
+            <div class="nav-links">
+                <a href="#tai-ve">Tải về & OTA</a>
+                <a href="#tinh-nang">Tính năng</a>
+                <a href="#mo-phong">Mô phỏng ESP32</a>
+                <a href="#huong-dan">Hướng dẫn</a>
+                <a href="#pinout">Sơ đồ chân</a>
+                <a href="#faq">Sự cố</a>
+                <a class="nav-classic" href="classic.html">TYMAP Pro Classic</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="pill-row">
+                <span class="pill pill-cyan" id="hero-app-pill">TYMAP Waze v1.29 • Android</span>
+                <span class="pill pill-green">ESP32-S3 GC9A01 &amp; ESP32-C3 OLED</span>
+                <span class="pill">HLP/1 • BLE GATT &amp; Classic SPP</span>
+            </div>
+            <h1>Dẫn Đường <span>Waze &amp; Google Maps</span> Lên Màn Hình HUD Xe Máy</h1>
+            <p class="hero-sub">
+                Đồng bộ tốc độ, giới hạn tốc độ, cảnh báo camera/cấm vượt, mũi tên rẽ và khung hình bản đồ trực tiếp
+                từ điện thoại sang màn hình rời ESP32 — hoạt động ổn định ngay cả khi tắt màn hình điện thoại.
+            </p>
+            <div class="cta-row">
+                <a class="btn btn-primary" id="hero-apk-btn"
+                    href="https://github.com/phamngocty/tymapwebside/releases/download/waze-v1640995/TYMAP_Waze_full.apk">
+                    Tải TYMAP Waze APK (v1.29)
+                </a>
+                <a class="btn btn-secondary" href="#huong-dan">Xem hướng dẫn cài đặt 5 bước</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="tai-ve">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">Phát hành &amp; OTA Trực tiếp</span>
+                <h2>Trung tâm tải về phần mềm &amp; Firmware</h2>
+                <p>Phiên bản được đồng bộ tự động từ manifest OTA của kho lưu trữ <span class="mono">phamngocty/tymapwebside</span>.</p>
+            </div>
+            <div class="grid-3">
+                <article class="card dl-card">
+                    <div>
+                        <div class="dl-top">
+                            <h3>App TYMAP Waze (Android)</h3>
+                            <span class="ver-badge mono" id="app-ver">v1.29</span>
+                        </div>
+                        <p id="app-changelog" style="margin-top: 8px;">
+                            Ép chế độ HUD thuần khi dẫn đường Google Maps và tự động về STATUS khi ngừng dẫn đường.
+                        </p>
+                    </div>
+                    <div class="meta-box mono" id="app-meta">
+                        Build: #1640995 • 162.6 MB<br>
+                        SHA256: 9384f066355b136c...03b26ee
+                    </div>
+                    <div class="dl-actions">
+                        <a class="btn btn-primary btn-sm" id="app-dl"
+                            href="https://github.com/phamngocty/tymapwebside/releases/download/waze-v1640995/TYMAP_Waze_full.apk">
+                            Tải APK
+                        </a>
+                        <button class="btn btn-secondary btn-sm" type="button" onclick="copyText(otaCache.appSha)">
+                            Copy SHA-256
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card dl-card">
+                    <div>
+                        <div class="dl-top">
+                            <h3>Firmware ESP32-S3 GC9A01</h3>
+                            <span class="ver-badge mono" id="s3-ver">v1.0.20</span>
+                        </div>
+                        <p id="s3-changelog" style="margin-top: 8px;">
+                            Màn hình tròn 1.28" 240×240 IPS, BLE tên <span class="mono">TYMAP-S3</span>, hỗ trợ HUD / MAP / MIX / STATUS.
+                        </p>
+                    </div>
+                    <div class="meta-box mono" id="s3-meta">
+                        Dung lượng: 1.06 MB<br>
+                        SHA256: bbe46250bd607bb5...f1450be6
+                    </div>
+                    <div class="dl-actions">
+                        <a class="btn btn-primary btn-sm" id="s3-dl"
+                            href="https://github.com/phamngocty/tymapwebside/releases/download/fw-c3-1.0.19-s3-1.0.20/tymap_s3_gc9a01_v1.0.20.bin">
+                            Tải .BIN (S3)
+                        </a>
+                        <button class="btn btn-secondary btn-sm" type="button" onclick="copyText(otaCache.s3Sha)">
+                            Copy SHA-256
+                        </button>
+                    </div>
+                </article>
+
+                <article class="card dl-card">
+                    <div>
+                        <div class="dl-top">
+                            <h3>Firmware ESP32-C3 OLED</h3>
+                            <span class="ver-badge mono" id="c3-ver">v1.0.19</span>
+                        </div>
+                        <p id="c3-changelog" style="margin-top: 8px;">
+                            Màn hình chữ nhật OLED 0.96" 128×64, giao diện 14 màn hình, MIX mini-HUD và cảnh báo góc.
+                        </p>
+                    </div>
+                    <div class="meta-box mono" id="c3-meta">
+                        Dung lượng: 676 KB<br>
+                        SHA256: 019159ddba603904...ae7cba20
+                    </div>
+                    <div class="dl-actions">
+                        <a class="btn btn-primary btn-sm" id="c3-dl"
+                            href="https://github.com/phamngocty/tymapwebside/releases/download/fw-c3-1.0.19-s3-1.0.20/tymap_c3_oled_v1.0.19.bin">
+                            Tải .BIN (C3)
+                        </a>
+                        <button class="btn btn-secondary btn-sm" type="button" onclick="copyText(otaCache.c3Sha)">
+                            Copy SHA-256
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="tinh-nang">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">2 Luồng Dẫn Đường Song Song</span>
+                <h2>Hoạt động với cả Waze và Google Maps</h2>
+                <p>Hệ thống tự động chọn giao diện hiển thị phù hợp nhất cho từng ứng dụng dẫn đường.</p>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>1. Dẫn đường bằng Waze (Đầy đủ HUD / MAP / MIX)</h3>
+                    <p style="margin-bottom: 10px;">
+                        Lấy dữ liệu trực tiếp từ lõi Waze theo giao thức <span class="mono">HLP/1</span>:
+                    </p>
+                    <ul style="padding-left: 18px; color: var(--text-dim); font-size: 0.94rem;">
+                        <li>Tốc độ GPS thực tế, giới hạn tốc độ &amp; cảnh báo vượt tốc.</li>
+                        <li>Mũi tên rẽ kế tiếp + hướng rẽ sau đó, khoảng cách, ETA, tên đường.</li>
+                        <li>Cảnh báo camera tốc độ, vùng cấm vượt, làn đường &amp; vòng xuyến.</li>
+                        <li>Hỗ trợ truyền khung hình bản đồ trực tiếp sang màn hình (<span class="mono">MAP</span> / <span class="mono">MIX</span>).</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>2. Tích hợp Google Maps (Share &amp; HUD Tự Động)</h3>
+                    <p style="margin-bottom: 10px;">
+                        Hỗ trợ 2 kịch bản dùng Google Maps hàng ngày trên xe máy:
+                    </p>
+                    <ul style="padding-left: 18px; color: var(--text-dim); font-size: 0.94rem;">
+                        <li><strong>Share vị trí sang Waze:</strong> Chia sẻ link <span class="mono">maps.app.goo.gl</span> hoặc tọa độ sang TYMAP Waze để ghim điểm đến &amp; mở dẫn đường ngay.</li>
+                        <li><strong>Dẫn đường trên Google Maps → HUD:</strong> TYMAP Waze đọc thông báo chỉ đường, tự động ép ESP32 vào <strong>chế độ HUD thuần</strong> (mũi tên + khoảng cách, không bật MAP/MIX).</li>
+                        <li><strong>Tự về STATUS:</strong> Khi bạn tắt dẫn đường trên Google Maps, ESP32 tự động trở lại màn hình chờ <span class="mono">STATUS</span>.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mo-phong">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">Trình Mô Phỏng Tương Tác</span>
+                <h2>4 Chế độ hiển thị trên màn hình ESP32</h2>
+                <p>Chọn loại phần cứng và chế độ để xem cách TYMAP Waze hiển thị thực tế.</p>
+            </div>
+            <div class="sim-wrap">
+                <div class="sim-stage">
+                    <div class="tab-row">
+                        <button class="tab-btn active" id="hw-s3" type="button" onclick="setHardware('s3')">ESP32-S3 Tròn (240×240)</button>
+                        <button class="tab-btn" id="hw-c3" type="button" onclick="setHardware('c3')">ESP32-C3 OLED (128×64)</button>
+                    </div>
+                    <div id="sim-s3-box" class="screen-s3"></div>
+                    <div id="sim-c3-box" class="screen-c3 hidden"></div>
+                    <div class="mono" id="sim-caption" style="font-size: 0.82rem; color: var(--text-dim);"></div>
+                </div>
+                <div class="sim-controls card">
+                    <h3>Chọn chế độ hiển thị</h3>
+                    <div class="tab-row">
+                        <button class="tab-btn active" id="mode-hud" type="button" onclick="setMode('hud')">HUD (0)</button>
+                        <button class="tab-btn" id="mode-map" type="button" onclick="setMode('map')">MAP (1)</button>
+                        <button class="tab-btn" id="mode-mix" type="button" onclick="setMode('mix')">MIX (2)</button>
+                        <button class="tab-btn" id="mode-status" type="button" onclick="setMode('status')">STATUS (3)</button>
+                    </div>
+                    <p id="mode-desc" style="color: var(--text-dim); font-size: 0.95rem;"></p>
+                    <div style="border-top: 1px solid var(--border); padding-top: 12px;">
+                        <p style="font-size: 0.88rem; color: var(--text-dim); margin-bottom: 10px;">
+                            Mô phỏng nhanh luồng Google Maps:
+                        </p>
+                        <div class="tab-row">
+                            <button class="btn btn-primary btn-sm" type="button" onclick="simulateGmaps(true)">Bắt đầu dẫn đường GMaps → HUD</button>
+                            <button class="btn btn-secondary btn-sm" type="button" onclick="simulateGmaps(false)">Tắt dẫn đường → STATUS</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="huong-dan">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">Hướng Dẫn Chi Tiết</span>
+                <h2>5 Bước cài đặt &amp; sử dụng TYMAP Waze</h2>
+                <p>Thực hiện đúng thứ tự bên dưới để BLE kết nối ổn định và Google Maps HUD hoạt động chính xác.</p>
+            </div>
+            <div class="step-list">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <div>
+                        <h3>Cài đặt APK &amp; Cấp quyền bắt buộc trên Android</h3>
+                        <ul>
+                            <li>Cài đặt <span class="mono">TYMAP_Waze_full.apk</span> (cho phép cài từ nguồn không xác định).</li>
+                            <li><strong>Thiết bị lân cận / Bluetooth:</strong> Cho phép để quét và kết nối ESP32.</li>
+                            <li><strong>Vị trí:</strong> Chọn <em>Luôn cho phép</em> để GPS không bị ngắt khi khóa màn hình.</li>
+                            <li><strong>Truy cập thông báo (Notification Access):</strong> Bắt buộc bật cho TYMAP Waze để nhận mũi tên từ Google Maps.</li>
+                            <li><strong>Pin:</strong> Đặt ở mức <em>Không hạn chế (Unrestricted)</em> để <span class="mono">HudLinkService</span> chạy nền bền bỉ.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <div>
+                        <h3>Kết nối màn hình ESP32 qua BLE GATT (<span class="mono">HUD Link</span>)</h3>
+                        <ul>
+                            <li>Mở app <strong>TYMAP Waze</strong> → vào <strong>Cài đặt Mod → Thiết bị → HUD Link</strong>.</li>
+                            <li>Chọn transport <strong>BLE GATT</strong> → bấm chọn thiết bị <span class="mono">TYMAP-S3</span> (hoặc tên thiết bị OLED của bạn).</li>
+                            <li>Bật công tắc <strong>HUD Link</strong>. Sau lần đầu, app sẽ tự động kết nối lại mỗi khi bật mạch.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <div>
+                        <h3>Dẫn đường với Waze (HUD / MAP / MIX)</h3>
+                        <ul>
+                            <li>Chọn điểm đến và bấm dẫn đường trên Waze.</li>
+                            <li>Chuyển chế độ <span class="mono">HUD</span>, <span class="mono">MAP</span>, <span class="mono">MIX</span> hoặc <span class="mono">STATUS</span> bằng nút nổi trên màn hình hoặc nút cứng <span class="mono">MODE</span> trên ESP32.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">4</div>
+                    <div>
+                        <h3>Dùng chung với Google Maps</h3>
+                        <ul>
+                            <li><strong>Share địa điểm sang Waze:</strong> Trong Google Maps bấm <em>Chia sẻ</em> → chọn <strong>TYMAP Waze</strong> để tự giải mã link <span class="mono">maps.app.goo.gl</span> và ghim vào Waze.</li>
+                            <li><strong>Dẫn đường trực tiếp trên Google Maps:</strong> Bấm <em>Bắt đầu</em> trên Google Maps → ESP32 tự động chuyển sang <strong>HUD</strong> (không mở MAP/MIX). Khi kết thúc hoặc tắt dẫn đường → ESP32 tự về <strong>STATUS</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">5</div>
+                    <div>
+                        <h3>Cập nhật OTA App &amp; Firmware trong tương lai</h3>
+                        <ul>
+                            <li>Mở <strong>Cài đặt Mod → Cập nhật</strong> để kiểm tra và tải bản mới cho cả <strong>TYMAP Waze APK</strong> lẫn <strong>Firmware ESP32</strong> trực tiếp qua mạng.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pinout">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">Phần Cứng &amp; Đấu Nối</span>
+                <h2>Sơ đồ chân GPIO chính thức</h2>
+                <p>Chân cấu hình khớp 100% với mã nguồn firmware <span class="mono">esp32_s3_gc9a01</span> và <span class="mono">esp32_c3_oled</span>.</p>
+            </div>
+            <div class="tab-row" style="margin-bottom: 16px;">
+                <button class="tab-btn active" id="pin-btn-s3" type="button" onclick="setPinTab('s3')">ESP32-S3 + GC9A01 (240×240)</button>
+                <button class="tab-btn" id="pin-btn-c3" type="button" onclick="setPinTab('c3')">ESP32-C3 + OLED SSD1306 (128×64)</button>
+            </div>
+            <div class="table-wrap" id="pin-table-s3">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Chức năng</th>
+                            <th>Chân Module</th>
+                            <th>GPIO ESP32-S3</th>
+                            <th>Ghi chú</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>SPI SCLK</td><td class="mono">SCL / CLK</td><td class="mono">GPIO 13</td><td>SPI 80MHz</td></tr>
+                        <tr><td>SPI MOSI</td><td class="mono">SDA / DIN</td><td class="mono">GPIO 12</td><td>Dữ liệu màn hình</td></tr>
+                        <tr><td>Data / Command</td><td class="mono">DC</td><td class="mono">GPIO 11</td><td>—</td></tr>
+                        <tr><td>Chip Select</td><td class="mono">CS</td><td class="mono">GPIO 10</td><td>—</td></tr>
+                        <tr><td>Reset</td><td class="mono">RST / RES</td><td class="mono">GPIO 9</td><td>—</td></tr>
+                        <tr><td>Đèn nền</td><td class="mono">BL / BLK</td><td class="mono">GPIO 14</td><td>Mức HIGH</td></tr>
+                        <tr><td>Nút MODE</td><td class="mono">BTN MODE</td><td class="mono">GPIO 1</td><td>Nhấn kéo xuống GND</td></tr>
+                        <tr><td>Nút ZOOM</td><td class="mono">BTN ZOOM</td><td class="mono">GPIO 2</td><td>Nhấn kéo xuống GND</td></tr>
+                        <tr><td>Đo áp bình 12V</td><td class="mono">BAT_ADC</td><td class="mono">GPIO 3</td><td>Cầu trở R1=100kΩ, R2=10kΩ (×11.0)</td></tr>
+                        <tr><td>USB Native</td><td class="mono">USB Type-C</td><td class="mono">GPIO 19 (D-), GPIO 20 (D+)</td><td>Nạp code &amp; Serial debug</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-wrap hidden" id="pin-table-c3">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Chức năng</th>
+                            <th>Chân Module</th>
+                            <th>GPIO ESP32-C3</th>
+                            <th>Ghi chú</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>I2C Data</td><td class="mono">SDA</td><td class="mono">GPIO 6</td><td>Màn hình OLED SSD1306</td></tr>
+                        <tr><td>I2C Clock</td><td class="mono">SCL</td><td class="mono">GPIO 7</td><td>Màn hình OLED SSD1306</td></tr>
+                        <tr><td>Nút MODE</td><td class="mono">BTN MODE</td><td class="mono">GPIO 2</td><td>Nhấn kéo xuống GND</td></tr>
+                        <tr><td>Nút ZOOM</td><td class="mono">BTN ZOOM</td><td class="mono">GPIO 3</td><td>Nhấn kéo xuống GND</td></tr>
+                        <tr><td>Đo áp bình 12V</td><td class="mono">BAT_ADC</td><td class="mono">GPIO 0</td><td>Cầu trở R1=100kΩ, R2=10kΩ (×11.0)</td></tr>
+                        <tr><td>USB Native</td><td class="mono">USB Type-C</td><td class="mono">GPIO 18 (D-), GPIO 19 (D+)</td><td>Nạp code &amp; Serial debug</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">Giải Đáp Nhanh</span>
+                <h2>Xử lý sự cố thường gặp</h2>
+            </div>
+            <div class="faq-list">
+                <details open>
+                    <summary>Google Maps đang dẫn đường nhưng ESP32 không hiện mũi tên?</summary>
+                    <p>Hãy kiểm tra trong <strong>Cài đặt Android → Quyền truy cập thông báo (Notification Access)</strong> xem đã bật quyền cho <strong>TYMAP Waze</strong> chưa, đồng thời đảm bảo công tắc <strong>HUD Link</strong> đã bật và đang kết nối với <span class="mono">TYMAP-S3</span>.</p>
+                </details>
+                <details>
+                    <summary>Dẫn đường Google Maps bị nhảy sang chế độ MAP thay vì HUD?</summary>
+                    <p>Từ bản <strong>TYMAP Waze v1.29</strong> trở lên, hệ thống khóa cứng chế độ <strong>HUD thuần</strong> cho Google Maps và tự tắt <span class="mono">MapCaptureService</span>. Hãy cập nhật cả App v1.29 và Firmware mới nhất để có cơ chế đồng bộ này.</p>
+                </details>
+                <details>
+                    <summary>Tắt màn hình điện thoại thì ESP32 mất dữ liệu?</summary>
+                    <p>Do Android tiết kiệm pin tự đóng tiến trình nền. Hãy vào <em>Thông tin ứng dụng TYMAP Waze → Pin → chọn Không hạn chế (Unrestricted)</em> và bật Vị trí <em>Luôn cho phép</em>.</p>
+                </details>
+                <details>
+                    <summary>Share link maps.app.goo.gl từ Google Maps không ghim được điểm đến?</summary>
+                    <p>Link rút gọn <span class="mono">maps.app.goo.gl</span> cần mạng để giải mã tọa độ đích. Hãy đảm bảo điện thoại có Internet khi bấm Chia sẻ sang TYMAP Waze.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            TYMAP Waze Project • Mã nguồn &amp; OTA: <a href="https://github.com/phamngocty/tymapwebside" style="color: var(--cyan); text-decoration: none;">github.com/phamngocty/tymapwebside</a>
+        </div>
+    </footer>
+
+    <script>
+        const otaCache = {
+            appSha: '9384f066355b136c6a184099d72b5e5973e4083fbaf1b38c40b25be7003b26ee',
+            s3Sha: 'bbe46250bd607bb5c73120046d08a503e2faf1b38c775cf92f1450be6c38d5143a',
+            c3Sha: '019159ddba603904eeb22dc9d62348e0287fa31275c1ff6f999a3ae9ae7cba20'
+        };
+
+        let currentHw = 's3';
+        let currentMode = 'hud';
+
+        const modeInfo = {
+            hud: 'HUD (0): Hiển thị mũi tên rẽ lớn, khoảng cách tới điểm rẽ, tốc độ hiện tại, giới hạn tốc độ và cảnh báo giao thông. Tự động dùng cho cả Google Maps và Waze.',
+            map: 'MAP (1): Truyền khung hình bản đồ trực tiếp từ màn hình Waze sang ESP32 (chỉ dùng cho Waze, không dùng cho Google Maps).',
+            mix: 'MIX (2): Kết hợp nền bản đồ trực tiếp cùng mini-HUD tốc độ, mũi tên rẽ và cảnh báo ở góc màn hình.',
+            status: 'STATUS (3): Màn hình chờ khi chưa dẫn đường (hiển thị đồng hồ, trạng thái kết nối BLE và điện áp bình ắc quy).'
+        };
+
+        function setHardware(hw) {
+            currentHw = hw;
+            document.getElementById('hw-s3').classList.toggle('active', hw === 's3');
+            document.getElementById('hw-c3').classList.toggle('active', hw === 'c3');
+            document.getElementById('sim-s3-box').classList.toggle('hidden', hw !== 's3');
+            document.getElementById('sim-c3-box').classList.toggle('hidden', hw !== 'c3');
+            renderSim();
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            ['hud', 'map', 'mix', 'status'].forEach(m => {
+                document.getElementById('mode-' + m).classList.toggle('active', m === mode);
+            });
+            document.getElementById('mode-desc').textContent = modeInfo[mode];
+            renderSim();
+        }
+
+        function simulateGmaps(active) {
+            if (active) {
+                setMode('hud');
+                document.getElementById('sim-caption').textContent = 'Google Maps đang dẫn đường -> Tự động ép HUD_MODE (không mở MAP/MIX)';
+            } else {
+                setMode('status');
+                document.getElementById('sim-caption').textContent = 'Google Maps đã tắt dẫn đường -> Tự động trở về STATUS_MODE';
+            }
+        }
+
+        function renderSim() {
+            const s3 = document.getElementById('sim-s3-box');
+            const c3 = document.getElementById('sim-c3-box');
+            const cap = document.getElementById('sim-caption');
+            cap.textContent = (currentHw === 's3' ? 'ESP32-S3 GC9A01 (240×240)' : 'ESP32-C3 OLED (128×64)') + ' • ' + currentMode.toUpperCase();
+
+            if (currentMode === 'hud') {
+                s3.innerHTML = '<div style="font-size:0.78rem;color:#38bdf8;font-weight:700;">HUD MODE</div>'
+                    + '<div style="font-size:3rem;line-height:1;margin:6px 0;color:#00f0ff;">↱</div>'
+                    + '<div class="mono" style="font-size:1.55rem;font-weight:800;">180 m</div>'
+                    + '<div style="font-size:0.84rem;color:#94a3b8;margin-top:4px;">Rẽ phải vào Nguyễn Trãi</div>'
+                    + '<div class="mono" style="margin-top:10px;font-size:1rem;color:#10b981;">48 km/h <span style="color:#f59e0b;">[50]</span></div>';
+                c3.innerHTML = '<div style="text-align:center;"><div style="font-size:2.4rem;line-height:1;">↱</div><div class="mono" style="font-size:0.82rem;">180m</div></div>'
+                    + '<div style="text-align:right;"><div class="mono" style="font-size:1.6rem;font-weight:800;">48</div><div class="mono" style="font-size:0.72rem;opacity:0.8;">LIM 50 • HUD</div><div style="font-size:0.72rem;">Nguyễn Trãi</div></div>';
+            } else if (currentMode === 'map') {
+                s3.innerHTML = '<div style="position:absolute;inset:0;background:radial-gradient(circle,#1e3a5f,#0b172a);"></div>'
+                    + '<div style="position:relative;z-index:2;"><div style="font-size:0.75rem;color:#38bdf8;font-weight:700;">MAP STREAM (WAZE)</div>'
+                    + '<div style="margin:12px auto;width:96px;height:6px;background:#38bdf8;border-radius:4px;transform:rotate(-25deg);"></div>'
+                    + '<div class="mono" style="font-size:0.82rem;color:#e2e8f0;">JPEG Stream • BLE/WiFi</div></div>';
+                c3.innerHTML = '<div style="width:100%;text-align:center;"><div class="mono" style="font-size:0.85rem;font-weight:700;">MAP STREAM (1-BPP)</div><div style="font-size:0.75rem;opacity:0.8;margin-top:6px;">Dẫn đường bản đồ Waze</div></div>';
+            } else if (currentMode === 'mix') {
+                s3.innerHTML = '<div style="position:absolute;inset:0;background:radial-gradient(circle,#162f4d,#081120);"></div>'
+                    + '<div style="position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:10px;">'
+                    + '<div class="mono" style="font-size:0.82rem;color:#00f0ff;">↱ 180m • MIX</div>'
+                    + '<div style="display:flex;justify-content:space-between;align-items:center;"><span class="mono" style="background:#060911cc;padding:4px 8px;border-radius:8px;font-size:0.9rem;">48 km/h</span><span class="mono" style="background:#f59e0b;color:#000;padding:3px 7px;border-radius:999px;font-weight:800;font-size:0.78rem;">50</span></div></div>';
+                c3.innerHTML = '<div style="text-align:left;"><div class="mono" style="font-size:0.78rem;">MIX MINI-HUD</div><div class="mono" style="font-size:1.3rem;font-weight:800;">↱ 180m</div></div>'
+                    + '<div class="mono" style="text-align:right;font-size:0.85rem;">48 km/h<br>[50]</div>';
+            } else {
+                s3.innerHTML = '<div style="font-size:0.78rem;color:#10b981;font-weight:700;">STATUS MODE</div>'
+                    + '<div class="mono" style="font-size:2.1rem;font-weight:900;margin:8px 0;">20:25</div>'
+                    + '<div class="mono" style="font-size:0.92rem;color:#38bdf8;">BLE: CONNECTED</div>'
+                    + '<div class="mono" style="font-size:0.88rem;color:#f59e0b;margin-top:6px;">BAT: 12.6 V</div>';
+                c3.innerHTML = '<div><div class="mono" style="font-size:1.45rem;font-weight:800;">20:25</div><div class="mono" style="font-size:0.72rem;">BLE: READY</div></div>'
+                    + '<div class="mono" style="text-align:right;font-size:0.8rem;">BAT 12.6V<br>STATUS</div>';
+            }
+        }
+
+        function setPinTab(tab) {
+            document.getElementById('pin-btn-s3').classList.toggle('active', tab === 's3');
+            document.getElementById('pin-btn-c3').classList.toggle('active', tab === 'c3');
+            document.getElementById('pin-table-s3').classList.toggle('hidden', tab !== 's3');
+            document.getElementById('pin-table-c3').classList.toggle('hidden', tab !== 'c3');
+        }
+
+        function copyText(txt) {
+            if (!txt) return;
+            navigator.clipboard.writeText(txt).then(() => {
+                alert('Đã copy SHA-256: ' + txt);
+            }).catch(() => {});
+        }
+
+        function fmtBytes(bytes) {
+            if (!bytes) return '—';
+            if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + ' MB';
+            return Math.round(bytes / 1024) + ' KB';
+        }
+
+        function shortHash(h) {
+            if (!h || h.length < 20) return h || '—';
+            return h.slice(0, 14) + '...' + h.slice(-8);
+        }
+
+        async function loadOtaManifests() {
+            const ts = Date.now();
+            try {
+                const res = await fetch('https://raw.githubusercontent.com/phamngocty/tymapwebside/main/tymap_waze_ota.json?t=' + ts);
+                if (res.ok) {
+                    const data = await res.json();
+                    const b = data.build || {};
+                    if (b.buildName) {
+                        document.getElementById('app-ver').textContent = b.buildName;
+                        document.getElementById('hero-app-pill').textContent = 'TYMAP Waze ' + b.buildName + ' • Android';
+                        document.getElementById('hero-apk-btn').textContent = 'Tải TYMAP Waze APK (' + b.buildName + ')';
+                    }
+                    if (data.changelog) document.getElementById('app-changelog').textContent = data.changelog;
+                    if (b.downloadUrl) {
+                        document.getElementById('app-dl').href = b.downloadUrl;
+                        document.getElementById('hero-apk-btn').href = b.downloadUrl;
+                    }
+                    if (b.sha256) otaCache.appSha = b.sha256;
+                    document.getElementById('app-meta').innerHTML =
+                        'Build: #' + (b.otaBuildId || '—') + ' • ' + fmtBytes(b.size) + '<br>SHA256: ' + shortHash(b.sha256);
+                }
+            } catch (_) {}
+
+            try {
+                const res = await fetch('https://raw.githubusercontent.com/phamngocty/tymapwebside/main/tymap_fw_ota.json?t=' + ts);
+                if (res.ok) {
+                    const fw = await res.json();
+                    if (fw.s3) {
+                        document.getElementById('s3-ver').textContent = 'v' + fw.s3.version;
+                        if (fw.s3.changelog) document.getElementById('s3-changelog').textContent = fw.s3.changelog;
+                        if (fw.s3.downloadUrl) document.getElementById('s3-dl').href = fw.s3.downloadUrl;
+                        if (fw.s3.sha256) otaCache.s3Sha = fw.s3.sha256;
+                        document.getElementById('s3-meta').innerHTML =
+                            'Dung lượng: ' + fmtBytes(fw.s3.size) + '<br>SHA256: ' + shortHash(fw.s3.sha256);
+                    }
+                    if (fw.c3) {
+                        document.getElementById('c3-ver').textContent = 'v' + fw.c3.version;
+                        if (fw.c3.changelog) document.getElementById('c3-changelog').textContent = fw.c3.changelog;
+                        if (fw.c3.downloadUrl) document.getElementById('c3-dl').href = fw.c3.downloadUrl;
+                        if (fw.c3.sha256) otaCache.c3Sha = fw.c3.sha256;
+                        document.getElementById('c3-meta').innerHTML =
+                            'Dung lượng: ' + fmtBytes(fw.c3.size) + '<br>SHA256: ' + shortHash(fw.c3.sha256);
+                    }
+                }
+            } catch (_) {}
+        }
+
+        setMode('hud');
+        loadOtaManifests();
+    </script>
+</body>
+
+</html>
