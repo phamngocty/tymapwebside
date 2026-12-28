@@ -512,6 +512,46 @@
             display: block;
         }
 
+
+        .round-canvas-wrapper {
+            position: relative;
+            width: 248px;
+            height: 248px;
+            border-radius: 50%;
+            background: #02050b;
+            border: 4px solid #1e293b;
+            box-shadow: 0 0 28px rgba(0, 240, 255, 0.25);
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .round-canvas-wrapper canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border-radius: 50%;
+        }
+
+        .gallery-round-wrap {
+            background: #03060c;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gallery-round-wrap canvas {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: block;
+            border: 2px solid #1e293b;
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.18);
+        }
+
         .canvas-scanlines {
             position: absolute;
             top: 0;
@@ -1693,8 +1733,8 @@
             <div class="studio-layout">
                 <!-- Bezel Màn Hình (Chuyển đổi giữa Tròn 240x240 và OLED 128x64) -->
                 <div class="oled-bezel" id="wazeBezelContainer">
-                    <div class="canvas-wrapper" id="wrapS3Round" style="border-radius:50%; padding:10px; background:#02050b; border:4px solid #1e293b;">
-                        <canvas id="canvasS3Round" width="240" height="240" style="width:240px; height:240px; border-radius:50%; display:block;"></canvas>
+                    <div class="round-canvas-wrapper" id="wrapS3Round">
+                        <canvas id="canvasS3Round" width="240" height="240"></canvas>
                     </div>
                     <div class="canvas-wrapper" id="wrapC3Oled" style="display:none;">
                         <canvas id="canvasAndroid" width="128" height="64"></canvas>
@@ -1708,7 +1748,7 @@
                             <polyline points="7 10 12 15 17 10"></polyline>
                             <line x1="12" y1="15" x2="12" y2="3"></line>
                         </svg>
-                        📸 Tải Ảnh Màn Hình Này (PNG Sắc Nét)
+                        📸 Tải Ảnh Màn Hình Này (PNG Chuẩn Sắc Nét)
                     </button>
                 </div>
 
@@ -1719,10 +1759,10 @@
                             <span>CHỌN CHẾ ĐỘ HIỂN THỊ (MODE)</span>
                         </div>
                         <div class="btn-grid-4">
-                            <button class="btn-choice active" onclick="setAndroidMode('STATUS')">STATUS</button>
-                            <button class="btn-choice" onclick="setAndroidMode('HUD')">HUD</button>
-                            <button class="btn-choice" onclick="setAndroidMode('MAP')">MAP</button>
-                            <button class="btn-choice" onclick="setAndroidMode('MIX')">MIX</button>
+                            <button class="btn-choice active" onclick="setWazeMode('STATUS')">STATUS</button>
+                            <button class="btn-choice" onclick="setWazeMode('HUD')">HUD</button>
+                            <button class="btn-choice" onclick="setWazeMode('MAP')">MAP</button>
+                            <button class="btn-choice" onclick="setWazeMode('MIX')">MIX</button>
                         </div>
                     </div>
 
@@ -1736,10 +1776,10 @@
                         </div>
                     </div>
 
-                    <!-- Cảnh báo tốc độ & Google Maps -->
+                    <!-- Cảnh báo tốc độ -->
                     <div class="ctrl-block">
                         <div class="ctrl-title" style="color:var(--red-crimson)">
-                            <span>CẢNH BÁO TỐC ĐỘ &amp; GOOGLE MAPS HUD</span>
+                            <span>CẢNH BÁO BIỂN BÁO TRÒN OVERLAY</span>
                         </div>
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                             <span style="font-size:12px;">Bật Biển Báo Tốc Độ:</span>
@@ -1763,13 +1803,13 @@
 
             <!-- Gallery Màn hình Tròn 240x240 (ESP32-S3 GC9A01) -->
             <h4 style="font-size: 18px; font-weight: 700; color: #fff; margin: 30px 0 16px;">
-                🔵 Bộ Sưu Tập Màn Hình Tròn ESP32-S3 GC9A01 (240×240 — Lấy Từ Code <code>gui_status.cpp / gui_hud.cpp / gui_map.cpp</code>)
+                🔵 Bộ Sưu Tập Màn Hình Tròn ESP32-S3 GC9A01 (240×240 — Lấy Từ Code Firmware)
             </h4>
             <div class="gallery-grid" id="galleryS3Round"></div>
 
             <!-- Gallery Màn hình 128x64 (ESP32-C3 OLED) -->
             <h4 style="font-size: 18px; font-weight: 700; color: #fff; margin: 30px 0 16px;">
-                📟 Bộ Sưu Tập Màn Hình OLED ESP32-C3 (128×64 — Lấy Từ Code <code>esp32_c3_oled</code>)
+                📟 Bộ Sưu Tập Màn Hình OLED ESP32-C3 (128×64 — Lấy Từ Code Firmware)
             </h4>
             <div class="gallery-grid" id="galleryAndroid"></div>
 
@@ -1898,6 +1938,28 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Hướng Dẫn Thao Tác Ứng Dụng Android (giữ nguyên khung video như trang cũ) -->
+            <div class="video-guide-section" style="border-color:rgba(61,220,132,0.3);">
+                <div class="video-header-row">
+                    <div>
+                        <span class="badge-pill badge-android" style="margin-bottom:6px;">VIDEO HƯỚNG DẪN THỰC TẾ</span>
+                        <h4 style="font-size:16px; font-weight:700; color:#fff;">🎬 Video Hướng Dẫn Cài Đặt &amp; Kết Nối Ứng Dụng TYMAP Waze</h4>
+                        <p style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Xem trực tiếp thao tác cấp quyền thông báo, kết nối BLE HUD Link và dẫn đường Waze / Google Maps.</p>
+                    </div>
+                </div>
+                <div class="video-wrapper-16-9">
+                    <iframe id="videoPlayerAndroid" src="https://www.youtube.com/embed/78IXp5Rs6Qc"
+                        title="Video hướng dẫn TYMAP Waze Android"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                    <div class="video-placeholder-overlay" id="videoPlaceholderAndroid" style="display:none;">
+                        <div class="play-btn-pulse play-android">▶</div>
+                        <h4 style="font-size:16px; font-weight:700; margin-bottom:6px; color:#fff;">VIDEO HƯỚNG DẪN TYMAP WAZE</h4>
                     </div>
                 </div>
             </div>
@@ -3269,9 +3331,9 @@
         }
 
         // Kích hoạt fetch API ngay lập tức không cần chờ toàn bộ tài nguyên nặng tải xong
-        // replaced by fetchTymapWazeManifest();
+        fetchTymapWazeManifest();
 
-
+        
         // ==================== TYMAP WAZE: S3 ROUND 240x240 + C3 OLED 128x64 ====================
         let wazeHw = 's3';
 
@@ -3303,11 +3365,20 @@
             renderWazeStudio();
         }
 
+        function setWazeMode(mode) {
+            andMode = mode;
+            andSub = 0;
+            const btns = document.querySelectorAll('#chap-android .studio-controls .ctrl-block:first-child .btn-choice');
+            btns.forEach(b => b.classList.toggle('active', b.innerText.trim() === mode));
+            updateWazeSubUI();
+            renderWazeStudio();
+        }
+
         function updateWazeSubUI() {
             const group = document.getElementById('androidSubBtns');
             if (!group) return;
             const map = wazeHw === 's3' ? s3SubMap : c3SubMap;
-            const list = map[andMode] || [];
+            const list = map[andMode] || ['0: Mặc Định'];
             group.innerHTML = '';
             list.forEach((label, idx) => {
                 const btn = document.createElement('button');
@@ -3324,144 +3395,149 @@
 
         function drawS3RoundScreen(ctx, mode, sub, spd, lim, showWarn, blink) {
             ctx.save();
-            ctx.fillStyle = '#040812';
+            ctx.clearRect(0, 0, 240, 240);
+            ctx.fillStyle = '#030814';
             ctx.fillRect(0, 0, 240, 240);
             ctx.beginPath();
             ctx.arc(120, 120, 118, 0, Math.PI * 2);
             ctx.clip();
 
-            // Outer ring
+            // Outer metallic ring
             ctx.strokeStyle = '#1e293b';
             ctx.lineWidth = 4;
             ctx.beginPath();
-            ctx.arc(120, 120, 114, 0, Math.PI * 2);
+            ctx.arc(120, 120, 115, 0, Math.PI * 2);
             ctx.stroke();
 
-            // Top BLE + Voltage
+            // Top status bar
             ctx.font = 'bold 11px "JetBrains Mono", monospace';
             ctx.fillStyle = '#38bdf8';
             ctx.textAlign = 'center';
-            ctx.fillText('BLE: TYMAP-S3  •  12.8V', 120, 26);
+            ctx.textBaseline = 'middle';
+            ctx.fillText('BLE: TYMAP-S3  •  12.8V', 120, 24);
 
             if (mode === 'STATUS') {
                 if (sub === 0) {
-                    // Kim + Lich
                     ctx.strokeStyle = '#00f0ff';
-                    ctx.lineWidth = 3;
+                    ctx.lineWidth = 5;
                     ctx.beginPath();
-                    ctx.arc(120, 120, 82, 0.75 * Math.PI, 2.25 * Math.PI);
+                    ctx.arc(120, 124, 82, 0.78 * Math.PI, 2.22 * Math.PI);
                     ctx.stroke();
                     ctx.fillStyle = '#f8fafc';
-                    ctx.font = 'bold 34px "JetBrains Mono", monospace';
-                    ctx.fillText('20:52', 120, 118);
-                    ctx.fillStyle = '#94a3b8';
-                    ctx.font = '12px "Outfit", sans-serif';
-                    ctx.fillText('STATUS • Kim + Lịch', 120, 148);
+                    ctx.font = 'bold 38px "JetBrains Mono", monospace';
+                    ctx.fillText('20:52', 120, 116);
+                    ctx.fillStyle = '#34d399';
+                    ctx.font = 'bold 12px "Outfit", sans-serif';
+                    ctx.fillText('STATUS • Kim + Lịch', 120, 152);
                 } else if (sub === 1) {
-                    // Cluster GPS
-                    ctx.fillStyle = '#10b981';
-                    ctx.font = 'bold 42px "JetBrains Mono", monospace';
-                    ctx.fillText('00', 120, 118);
-                    ctx.fillStyle = '#94a3b8';
-                    ctx.font = '12px "JetBrains Mono", monospace';
-                    ctx.fillText('KM/H • CLUSTER GPS', 120, 146);
-                } else {
-                    // M4A 3D
-                    ctx.strokeStyle = '#a855f7';
-                    ctx.lineWidth = 4;
+                    ctx.strokeStyle = '#10b981';
+                    ctx.lineWidth = 6;
                     ctx.beginPath();
-                    ctx.arc(120, 126, 72, Math.PI, 2 * Math.PI);
+                    ctx.arc(120, 120, 86, 0.8 * Math.PI, 2.2 * Math.PI);
+                    ctx.stroke();
+                    ctx.fillStyle = '#10b981';
+                    ctx.font = 'bold 48px "JetBrains Mono", monospace';
+                    ctx.fillText('00', 120, 114);
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.font = 'bold 12px "JetBrains Mono", monospace';
+                    ctx.fillText('KM/H • CLUSTER GPS', 120, 152);
+                } else {
+                    ctx.strokeStyle = '#a855f7';
+                    ctx.lineWidth = 6;
+                    ctx.beginPath();
+                    ctx.arc(120, 130, 76, Math.PI, 2 * Math.PI);
                     ctx.stroke();
                     ctx.fillStyle = '#f8fafc';
-                    ctx.font = 'bold 28px "JetBrains Mono", monospace';
-                    ctx.fillText('14.1V', 120, 126);
+                    ctx.font = 'bold 32px "JetBrains Mono", monospace';
+                    ctx.fillText('14.1V', 120, 122);
                     ctx.fillStyle = '#c084fc';
-                    ctx.font = '12px "Outfit", sans-serif';
-                    ctx.fillText('M4A 3D • SẠC ỔN ĐỊNH', 120, 156);
+                    ctx.font = 'bold 12px "Outfit", sans-serif';
+                    ctx.fillText('M4A 3D • SẠC ỔN ĐỊNH', 120, 158);
                 }
             } else if (mode === 'HUD') {
                 if (sub === 3) {
-                    // 3D Lane
                     ctx.strokeStyle = '#0ea5e9';
-                    ctx.lineWidth = 4;
+                    ctx.lineWidth = 5;
                     ctx.beginPath();
-                    ctx.moveTo(68, 220); ctx.quadraticCurveTo(96, 150, 145, 115);
+                    ctx.moveTo(64, 224); ctx.quadraticCurveTo(96, 152, 146, 118);
                     ctx.stroke();
                     ctx.beginPath();
-                    ctx.moveTo(172, 220); ctx.quadraticCurveTo(148, 150, 178, 115);
+                    ctx.moveTo(176, 224); ctx.quadraticCurveTo(148, 152, 180, 118);
                     ctx.stroke();
                 } else if (sub === 2) {
-                    // Sport Ring
                     ctx.strokeStyle = '#00f0ff';
-                    ctx.lineWidth = 7;
+                    ctx.lineWidth = 8;
                     ctx.beginPath();
-                    ctx.arc(120, 120, 102, 0.8 * Math.PI, 1.9 * Math.PI);
+                    ctx.arc(120, 120, 102, 0.78 * Math.PI, 1.92 * Math.PI);
                     ctx.stroke();
                 }
-                // Turn arrow + distance
                 ctx.fillStyle = '#00f0ff';
-                ctx.font = 'bold 44px sans-serif';
-                ctx.fillText('↱', 92, 82);
+                ctx.font = 'bold 48px sans-serif';
+                ctx.fillText('↱', 88, 76);
                 ctx.fillStyle = '#facc15';
-                ctx.font = 'bold 24px "JetBrains Mono", monospace';
-                ctx.fillText('180m', 148, 80);
+                ctx.font = 'bold 26px "JetBrains Mono", monospace';
+                ctx.fillText('180m', 150, 76);
                 ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 14px "Outfit", sans-serif';
+                ctx.font = 'bold 15px "Outfit", sans-serif';
                 ctx.fillText('Nguyễn Trãi', 120, 116);
                 ctx.fillStyle = '#34d399';
-                ctx.font = 'bold 30px "JetBrains Mono", monospace';
-                ctx.fillText(`${spd}`, 90, 172);
+                ctx.font = 'bold 34px "JetBrains Mono", monospace';
+                ctx.fillText(`${spd}`, 86, 170);
                 ctx.font = '11px "JetBrains Mono", monospace';
-                ctx.fillText('km/h', 90, 190);
+                ctx.fillText('km/h', 86, 194);
             } else if (mode === 'MAP') {
-                ctx.fillStyle = '#0b1c34';
-                ctx.fillRect(0, 0, 240, 240);
-                ctx.strokeStyle = '#38bdf8';
-                ctx.lineWidth = 7;
+                ctx.fillStyle = '#0b1e38';
+                ctx.fillRect(0, 38, 240, 202);
+                ctx.strokeStyle = '#1e3a5f';
+                ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.moveTo(55, 210); ctx.lineTo(105, 140); ctx.lineTo(145, 92); ctx.lineTo(195, 55);
+                ctx.moveTo(20, 120); ctx.lineTo(220, 120);
+                ctx.moveTo(120, 40); ctx.lineTo(120, 230);
+                ctx.stroke();
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 8;
+                ctx.beginPath();
+                ctx.moveTo(52, 212); ctx.lineTo(106, 142); ctx.lineTo(148, 92); ctx.lineTo(196, 56);
                 ctx.stroke();
                 ctx.fillStyle = '#e2e8f0';
                 ctx.font = 'bold 12px "JetBrains Mono", monospace';
-                ctx.fillText('MAP STREAM (WAZE)', 120, 34);
-                ctx.fillStyle = '#38bdf8';
-                ctx.fillText(`${spd} km/h`, 120, 206);
+                ctx.fillText('MAP STREAM (WAZE)', 120, 48);
+                ctx.fillStyle = '#00f0ff';
+                ctx.fillText(`${spd} km/h`, 96, 208);
             } else {
                 // MIX
-                ctx.fillStyle = '#0b1c34';
-                ctx.fillRect(0, 0, 240, 240);
+                ctx.fillStyle = '#0b1e38';
+                ctx.fillRect(0, 38, 240, 202);
                 ctx.strokeStyle = '#38bdf8';
-                ctx.lineWidth = 6;
+                ctx.lineWidth = 7;
                 ctx.beginPath();
-                ctx.moveTo(60, 205); ctx.lineTo(115, 130); ctx.lineTo(180, 70);
+                ctx.moveTo(56, 208); ctx.lineTo(116, 130); ctx.lineTo(186, 68);
                 ctx.stroke();
-                // Floating Pill / Bottom Sheet
-                ctx.fillStyle = 'rgba(6, 10, 20, 0.88)';
-                ctx.fillRect(36, 132, 168, 70);
+                ctx.fillStyle = 'rgba(6, 10, 20, 0.9)';
+                ctx.fillRect(34, 134, 172, 68);
                 ctx.strokeStyle = '#00f0ff';
                 ctx.lineWidth = 2;
-                ctx.strokeRect(36, 132, 168, 70);
+                ctx.strokeRect(34, 134, 172, 68);
                 ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 18px "JetBrains Mono", monospace';
-                ctx.fillText('↱ 180m', 100, 158);
+                ctx.font = 'bold 19px "JetBrains Mono", monospace';
+                ctx.fillText('↱ 180m', 96, 158);
                 ctx.fillStyle = '#34d399';
                 ctx.font = 'bold 14px "JetBrains Mono", monospace';
-                ctx.fillText(`${spd} km/h • MIX`, 105, 184);
+                ctx.fillText(`${spd} km/h • MIX`, 96, 184);
             }
 
             if (showWarn && mode !== 'STATUS') {
                 const over = spd > lim;
                 ctx.fillStyle = (over && blink) ? '#ef4444' : '#ffffff';
                 ctx.beginPath();
-                ctx.arc(165, 170, 20, 0, Math.PI * 2);
+                ctx.arc(166, 170, 20, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.strokeStyle = '#ef4444';
                 ctx.lineWidth = 4;
                 ctx.stroke();
                 ctx.fillStyle = (over && blink) ? '#ffffff' : '#0f172a';
                 ctx.font = 'bold 14px "JetBrains Mono", monospace';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(String(lim), 165, 171);
+                ctx.fillText(String(lim), 166, 171);
             }
             ctx.restore();
         }
@@ -3483,19 +3559,21 @@
                 const c = document.getElementById('canvasS3Round');
                 if (c) drawS3RoundScreen(c.getContext('2d'), andMode, andSub, andSpeed, andLimit, andWarnOn, andBlink);
             } else {
-                renderAndroidStudio();
+                const c = document.getElementById('canvasAndroid');
+                if (c) {
+                    const ctx = c.getContext('2d');
+                    if (andMode === 'MIX') {
+                        drawAndroidScreen(ctx, 'MAP', 0, andSpeed, andLimit, andWarnOn, andBlink);
+                    } else {
+                        drawAndroidScreen(ctx, andMode, andSub, andSpeed, andLimit, andWarnOn, andBlink);
+                    }
+                }
             }
         }
 
-        const origSetAndroidMode = setAndroidMode;
-        setAndroidMode = function(mode) {
-            andMode = mode;
-            andSub = 0;
-            const btns = document.querySelectorAll('#chap-android .studio-controls .ctrl-block:first-child .btn-choice');
-            btns.forEach(b => b.classList.toggle('active', b.innerText.trim() === mode));
-            updateWazeSubUI();
-            renderWazeStudio();
-        };
+        // Override classic.html helpers so MIX/STATUS/HUD/MAP all route safely through renderWazeStudio
+        function updateAndroidSubUI() { updateWazeSubUI(); }
+        function renderAndroidStudio() { renderWazeStudio(); }
 
         const s3GalleryItems = [
             { title: '1. STATUS: Kim + Lịch', desc: 'Màn chờ tròn ESP32-S3 với đồng hồ lớn & điện áp bình.', mode: 'STATUS', sub: 0 },
@@ -3516,8 +3594,8 @@
                 card.className = 'gallery-card';
                 const cid = `s3_gal_${idx}`;
                 card.innerHTML = `
-                    <div class="gallery-canvas-wrap" style="padding:10px;">
-                        <canvas id="${cid}" width="240" height="240" style="width:140px; height:140px; border-radius:50%; margin:0 auto; display:block;"></canvas>
+                    <div class="gallery-round-wrap">
+                        <canvas id="${cid}" width="240" height="240"></canvas>
                     </div>
                     <div class="gallery-title">${item.title}</div>
                     <div class="gallery-desc">${item.desc}</div>
@@ -3549,18 +3627,9 @@
             } catch (_) {}
         }
 
-        setInterval(() => {
-            if (wazeHw === 's3') renderWazeStudio();
-        }, 500);
-
         window.addEventListener('DOMContentLoaded', () => {
-            updateWazeSubUI();
-            renderWazeStudio();
             populateS3Gallery();
-            fetchTymapWazeManifest();
-        });
-
-        window.addEventListener('DOMContentLoaded', () => {
+            setWazeHardware('s3');
             updateAndroidSubUI();
             renderAndroidStudio();
             renderIosStudio();
@@ -3568,7 +3637,7 @@
             populateGallery('galleryAndroid', andGallery);
             populateGallery('galleryIos', iosGallery);
             checkVideos();
-            // replaced by fetchTymapWazeManifest();
+            fetchTymapWazeManifest();
         });
     </script>
 </body>
